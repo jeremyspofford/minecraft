@@ -1,0 +1,54 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Boom TNT",
+    "description": "15 kinds of TNT. Craft with TNT and a specialty ingredient.",
+    "uuid": "3b0f6a52-8c1d-4e27-9a64-5d2e8f1c7b01",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "3b0f6a52-8c1d-4e27-9a64-5d2e8f1c7b02",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "3b0f6a52-8c1d-4e27-9a64-5d2e8f1c7b03",
+      "version": [
+        1,
+        1,
+        0
+      ],
+      "entry": "scripts/boom.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "uuid": "3b0f6a52-8c1d-4e27-9a64-5d2e8f1c7b11",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

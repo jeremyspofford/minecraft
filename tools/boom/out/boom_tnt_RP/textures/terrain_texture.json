@@ -1,0 +1,260 @@
+{
+  "resource_pack_name": "boom",
+  "texture_name": "atlas.terrain",
+  "padding": 8,
+  "num_mip_levels": 4,
+  "texture_data": {
+    "boom_lightning_side": {
+      "textures": "textures/blocks/boom_lightning_side"
+    },
+    "boom_lightning_top": {
+      "textures": "textures/blocks/boom_lightning_top"
+    },
+    "boom_lightning_bottom": {
+      "textures": "textures/blocks/boom_lightning_bottom"
+    },
+    "boom_fire_side": {
+      "textures": "textures/blocks/boom_fire_side"
+    },
+    "boom_fire_top": {
+      "textures": "textures/blocks/boom_fire_top"
+    },
+    "boom_fire_bottom": {
+      "textures": "textures/blocks/boom_fire_bottom"
+    },
+    "boom_mega_side": {
+      "textures": "textures/blocks/boom_mega_side"
+    },
+    "boom_mega_top": {
+      "textures": "textures/blocks/boom_mega_top"
+    },
+    "boom_mega_bottom": {
+      "textures": "textures/blocks/boom_mega_bottom"
+    },
+    "boom_frost_side": {
+      "textures": "textures/blocks/boom_frost_side"
+    },
+    "boom_frost_top": {
+      "textures": "textures/blocks/boom_frost_top"
+    },
+    "boom_frost_bottom": {
+      "textures": "textures/blocks/boom_frost_bottom"
+    },
+    "boom_chicken_side": {
+      "textures": "textures/blocks/boom_chicken_side"
+    },
+    "boom_chicken_top": {
+      "textures": "textures/blocks/boom_chicken_top"
+    },
+    "boom_chicken_bottom": {
+      "textures": "textures/blocks/boom_chicken_bottom"
+    },
+    "boom_jump_side": {
+      "textures": "textures/blocks/boom_jump_side"
+    },
+    "boom_jump_top": {
+      "textures": "textures/blocks/boom_jump_top"
+    },
+    "boom_jump_bottom": {
+      "textures": "textures/blocks/boom_jump_bottom"
+    },
+    "boom_cluster_side": {
+      "textures": "textures/blocks/boom_cluster_side"
+    },
+    "boom_cluster_top": {
+      "textures": "textures/blocks/boom_cluster_top"
+    },
+    "boom_cluster_bottom": {
+      "textures": "textures/blocks/boom_cluster_bottom"
+    },
+    "boom_confetti_side": {
+      "textures": "textures/blocks/boom_confetti_side"
+    },
+    "boom_confetti_top": {
+      "textures": "textures/blocks/boom_confetti_top"
+    },
+    "boom_confetti_bottom": {
+      "textures": "textures/blocks/boom_confetti_bottom"
+    },
+    "boom_garden_side": {
+      "textures": "textures/blocks/boom_garden_side"
+    },
+    "boom_garden_top": {
+      "textures": "textures/blocks/boom_garden_top"
+    },
+    "boom_garden_bottom": {
+      "textures": "textures/blocks/boom_garden_bottom"
+    },
+    "boom_glow_side": {
+      "textures": "textures/blocks/boom_glow_side"
+    },
+    "boom_glow_top": {
+      "textures": "textures/blocks/boom_glow_top"
+    },
+    "boom_glow_bottom": {
+      "textures": "textures/blocks/boom_glow_bottom"
+    },
+    "boom_bubble_side": {
+      "textures": "textures/blocks/boom_bubble_side"
+    },
+    "boom_bubble_top": {
+      "textures": "textures/blocks/boom_bubble_top"
+    },
+    "boom_bubble_bottom": {
+      "textures": "textures/blocks/boom_bubble_bottom"
+    },
+    "boom_smoke_side": {
+      "textures": "textures/blocks/boom_smoke_side"
+    },
+    "boom_smoke_top": {
+      "textures": "textures/blocks/boom_smoke_top"
+    },
+    "boom_smoke_bottom": {
+      "textures": "textures/blocks/boom_smoke_bottom"
+    },
+    "boom_frog_side": {
+      "textures": "textures/blocks/boom_frog_side"
+    },
+    "boom_frog_top": {
+      "textures": "textures/blocks/boom_frog_top"
+    },
+    "boom_frog_bottom": {
+      "textures": "textures/blocks/boom_frog_bottom"
+    },
+    "boom_healing_side": {
+      "textures": "textures/blocks/boom_healing_side"
+    },
+    "boom_healing_top": {
+      "textures": "textures/blocks/boom_healing_top"
+    },
+    "boom_healing_bottom": {
+      "textures": "textures/blocks/boom_healing_bottom"
+    },
+    "boom_speed_side": {
+      "textures": "textures/blocks/boom_speed_side"
+    },
+    "boom_speed_top": {
+      "textures": "textures/blocks/boom_speed_top"
+    },
+    "boom_speed_bottom": {
+      "textures": "textures/blocks/boom_speed_bottom"
+    },
+    "boom_storm_side": {
+      "textures": "textures/blocks/boom_storm_side"
+    },
+    "boom_storm_top": {
+      "textures": "textures/blocks/boom_storm_top"
+    },
+    "boom_storm_bottom": {
+      "textures": "textures/blocks/boom_storm_bottom"
+    },
+    "boom_thunder_side": {
+      "textures": "textures/blocks/boom_thunder_side"
+    },
+    "boom_thunder_top": {
+      "textures": "textures/blocks/boom_thunder_top"
+    },
+    "boom_thunder_bottom": {
+      "textures": "textures/blocks/boom_thunder_bottom"
+    },
+    "boom_zap_side": {
+      "textures": "textures/blocks/boom_zap_side"
+    },
+    "boom_zap_top": {
+      "textures": "textures/blocks/boom_zap_top"
+    },
+    "boom_zap_bottom": {
+      "textures": "textures/blocks/boom_zap_bottom"
+    },
+    "boom_vortex_side": {
+      "textures": "textures/blocks/boom_vortex_side"
+    },
+    "boom_vortex_top": {
+      "textures": "textures/blocks/boom_vortex_top"
+    },
+    "boom_vortex_bottom": {
+      "textures": "textures/blocks/boom_vortex_bottom"
+    },
+    "boom_tornado_side": {
+      "textures": "textures/blocks/boom_tornado_side"
+    },
+    "boom_tornado_top": {
+      "textures": "textures/blocks/boom_tornado_top"
+    },
+    "boom_tornado_bottom": {
+      "textures": "textures/blocks/boom_tornado_bottom"
+    },
+    "boom_drill_side": {
+      "textures": "textures/blocks/boom_drill_side"
+    },
+    "boom_drill_top": {
+      "textures": "textures/blocks/boom_drill_top"
+    },
+    "boom_drill_bottom": {
+      "textures": "textures/blocks/boom_drill_bottom"
+    },
+    "boom_rainbow_side": {
+      "textures": "textures/blocks/boom_rainbow_side"
+    },
+    "boom_rainbow_top": {
+      "textures": "textures/blocks/boom_rainbow_top"
+    },
+    "boom_rainbow_bottom": {
+      "textures": "textures/blocks/boom_rainbow_bottom"
+    },
+    "boom_fireworks_side": {
+      "textures": "textures/blocks/boom_fireworks_side"
+    },
+    "boom_fireworks_top": {
+      "textures": "textures/blocks/boom_fireworks_top"
+    },
+    "boom_fireworks_bottom": {
+      "textures": "textures/blocks/boom_fireworks_bottom"
+    },
+    "boom_treasure_side": {
+      "textures": "textures/blocks/boom_treasure_side"
+    },
+    "boom_treasure_top": {
+      "textures": "textures/blocks/boom_treasure_top"
+    },
+    "boom_treasure_bottom": {
+      "textures": "textures/blocks/boom_treasure_bottom"
+    },
+    "boom_pumpkin_side": {
+      "textures": "textures/blocks/boom_pumpkin_side"
+    },
+    "boom_pumpkin_top": {
+      "textures": "textures/blocks/boom_pumpkin_top"
+    },
+    "boom_pumpkin_bottom": {
+      "textures": "textures/blocks/boom_pumpkin_bottom"
+    },
+    "boom_snowman_side": {
+      "textures": "textures/blocks/boom_snowman_side"
+    },
+    "boom_snowman_top": {
+      "textures": "textures/blocks/boom_snowman_top"
+    },
+    "boom_snowman_bottom": {
+      "textures": "textures/blocks/boom_snowman_bottom"
+    },
+    "boom_bunny_side": {
+      "textures": "textures/blocks/boom_bunny_side"
+    },
+    "boom_bunny_top": {
+      "textures": "textures/blocks/boom_bunny_top"
+    },
+    "boom_bunny_bottom": {
+      "textures": "textures/blocks/boom_bunny_bottom"
+    },
+    "boom_volcano_side": {
+      "textures": "textures/blocks/boom_volcano_side"
+    },
+    "boom_volcano_top": {
+      "textures": "textures/blocks/boom_volcano_top"
+    },
+    "boom_volcano_bottom": {
+      "textures": "textures/blocks/boom_volcano_bottom"
+    }
+  }
+}

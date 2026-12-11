@@ -1,0 +1,6 @@
+structure load cw:ff_0_0 -250 41 262
+structure load cw:ff_0_1 -250 40 322
+structure load cw:ff_0_2 -250 41 382
+structure load cw:ff_1_0 -190 40 262
+structure load cw:ff_1_1 -190 40 322
+structure load cw:ff_1_2 -190 41 382

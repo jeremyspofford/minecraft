@@ -1,0 +1,12 @@
+Sandport|322|64|400|N|acacia|SANDPORT|Sunscar Island|330, 64, 397|Cruise ship berth
+Great Pyramid|431|64|431|N|acacia|GREAT PYRAMID|Door on this side|426, 64, 468|Secret vault inside
+Sun Pyramid|507|64|428|E|acacia|PYRAMID OF SUN|Door on this side|480, 64, 424|Hall of Pillars
+Moon Pyramid|462|64|508|W|acacia|PYRAMID OF MOON|Door on this side|484, 64, 514|Burial chamber
+Step Pyramid|429|64|374|N|acacia|STEP PYRAMID|Climb the ramp|424, 64, 412|Crypt: rear door
+Sphinx|358|64|456|N|acacia|THE SPHINX|Avenue of Sphinxes|370, 64, 468|Faces the sea
+Oasis|394|64|512|N|acacia|SUNSCAR OASIS|Palms and water|395, 63, 525|Rest here
+Port Liana|176|64|387|N|jungle|PORT LIANA|Verdant Isle|190, 64, 384|Cruise ship berth
+Jungle Trail|205|64|405|W|jungle|JUNGLE TRAIL|Follow the path|186, 64, 430|Something is hidden
+Pier 63|-74|66|118|N|spruce|PIER 63|Boardwalk + fair|-60, 66, 128|Leviathan coaster
+Leviathan|-64|66|141|N|spruce|LEVIATHAN|Roller coaster|-58, 70, 128|Stairs ahead
+Harbor Cruise Terminal|-170|64|212|W|spruce|CRUISE TERMINAL|MS Atlantis Star|-134, 64, 256|Berth: wharf east

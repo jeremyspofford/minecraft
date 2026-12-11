@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "boom:volcano_tnt",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "boom_volcano_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "boom_volcano_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "boom_volcano_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:map_color": "#961e0f",
+      "boom:tnt": {}
+    }
+  }
+}

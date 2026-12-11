@@ -1,0 +1,46 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Claude Chat Bridge",
+    "description": "Lets the operator talk to Claude from chat with !c. Logs the message, position and look-at block to the server console. No network access.",
+    "uuid": "f9700c6e-eede-4438-9a93-b430320dd193",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "7b1d4c9e-2f60-4a8b-b3d5-9e0c6a1f8d27",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "50d9fd45-b427-439f-836a-949a472adc16",
+      "version": [
+        1,
+        0,
+        0
+      ],
+      "entry": "scripts/main.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    }
+  ]
+}

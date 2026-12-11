@@ -1,0 +1,50 @@
+Labyrinth road|268|64|-19|W|darkoak|THE LABYRINTH|Giant maze|296, 65, -14|28 blocks east
+Labyrinth West Gate|287|66|-20|W|darkoak|THE LABYRINTH|West Gate|296, 65, -14|Traps inside!
+Labyrinth North Gate|428|66|-129|N|darkoak|THE LABYRINTH|North Gate|424, 65, -122|Traps inside!
+Labyrinth South Gate|353|66|106|S|darkoak|THE LABYRINTH|South Gate|349, 65, 99|Traps inside!
+Labyrinth exit|533|66|-8|E|darkoak|THE WAY OUT|You escaped the|Labyrinth!|530, 65, -11
+Labyrinth exit hall|528|66|-8|W|darkoak|ONE-WAY DOOR|Opens only from|the tunnel side|(no way back)
+Heart plaza|400|66|-13|E|darkoak|THE HEART|Vault of the|Labyrinth|Mind the lava!
+Vault|405|66|-14|S|darkoak|TREASURE VAULT|6 chests||
+Vault hatch|405|66|-10|E|darkoak|THE WAY OUT?|A hatch in the|floor... where|does it lead?
+Smugglers tunnel|420|59|-12|W|darkoak|SMUGGLER TUNNEL|110 blocks east|Door at the end|(press button)
+Trap hint 1|299|66|61|S|spruce|SNOW LIES HERE|BUT DOES NOT|HOLD YOU.|
+Trap hint 2|354|66|-119|W|spruce|SOMEONE IS|WATCHING|KNEE-DEEP.|
+Gate lever 3|359|66|25|W|darkoak|A TUG IN THE|WALL WILL|FREE YOU.|
+Trap hint 3|344|66|46|W|spruce|WHAT CLOSES|BEHIND YOU|MAY OPEN|BY HAND.
+Trap hint 4|319|66|-119|E|spruce|PALE FLOORS|HIDE HUNGRY|TEETH.|
+Trap hint 5|459|66|-104|E|spruce|A TREASURE AT|THE END?|THINK AGAIN.|
+Fake exit 6|405|66|26|N|spruce|EXIT|-->|(it is not)|
+Trap hint 6|414|66|16|N|spruce|EXIT? OR|JUST A DOOR?||
+Trap hint 7|309|66|86|N|spruce|SNOW LIES HERE|BUT DOES NOT|HOLD YOU.|
+Trap hint 8|384|66|76|N|spruce|SPIDERS LIVE|IN QUIET|PLACES.|
+Trap hint 9|509|66|26|N|spruce|A THIN CORD|GUARDS THIS|WAY.|
+Trap hint 10|509|66|31|W|spruce|SNOW LIES HERE|BUT DOES NOT|HOLD YOU.|
+Trap hint 11|414|66|-34|W|spruce|LOOK FOR THE|LITTLE HATCH.||
+Trap hint 12|334|66|-84|N|spruce|GOLD LIES.|THE CHEST|HAS FRIENDS.|
+Fake exit 13|515|66|-74|N|spruce|EXIT|-->|(it is not)|
+Trap hint 13|514|66|-79|N|spruce|NOT EVERY|DOOR IS|A WAY OUT.|
+Trap hint 14|394|66|-54|S|spruce|SOMEONE IS|WATCHING|KNEE-DEEP.|
+Trap hint 15|429|66|11|E|spruce|WHITE HIDES|THE DEEP.|COLD FLOOR,|WARM SPLASH.
+Gate lever 16|489|66|-35|W|darkoak|A TUG IN THE|WALL WILL|FREE YOU.|
+Trap hint 16|484|66|-34|W|spruce|DOORS REMEMBER|WHO PASSED.|FIND THE TUG|IN THE WALL.
+Trap hint 17|424|66|61|S|spruce|SPIDERS LIVE|IN QUIET|PLACES.|
+Trap hint 18|344|66|-19|W|spruce|PALE FLOORS|HIDE HUNGRY|TEETH.|
+Trap hint 19|484|66|26|S|spruce|A TREASURE AT|THE END?|THINK AGAIN.|
+Trap hint 20|379|66|-84|N|spruce|DO NOT TRUST|WHAT IS SOFT|AND PALE.|
+Trap hint 21|494|66|71|S|spruce|A THIN CORD|GUARDS THIS|WAY.|
+Fake exit 22|509|66|-115|W|spruce|EXIT|-->|(it is not)|
+Trap hint 22|504|66|-114|W|spruce|EXIT? OR|JUST A DOOR?||
+Trap hint 23|299|66|-44|S|spruce|DO NOT TRUST|WHAT IS SOFT|AND PALE.|
+Trap hint 24|459|66|61|W|spruce|PALE FLOORS|HIDE HUNGRY|TEETH.|
+Trap hint 25|409|66|-99|W|spruce|THE WALLS|HAVE EYES.|STEP HIGH.|
+Trap hint 26|464|66|46|W|spruce|SPIDERS LIVE|IN QUIET|PLACES.|
+Trap hint 27|319|66|6|S|spruce|A TREASURE AT|THE END?|THINK AGAIN.|
+Trap hint 28|419|66|-69|W|spruce|SNOW LIES HERE|BUT DOES NOT|HOLD YOU.|
+Compass W17|319|66|-49|E|birch|THE HEART LIES|TO THE|SOUTH-EAST|
+Compass W28|349|66|-44|N|birch|THE HEART LIES|TO THE|SOUTH-EAST|
+Compass N17|429|66|-109|N|birch|THE HEART LIES|TO THE|SOUTH|
+Compass N28|449|66|-114|S|birch|THE HEART LIES|TO THE|SOUTH-WEST|
+Compass N72|499|66|-34|E|birch|THE HEART LIES|TO THE|WEST|
+Compass S28|419|66|96|E|birch|THE HEART LIES|TO THE|NORTH|
+Compass S72|434|66|1|N|birch|THE HEART LIES|TO THE|NORTH-WEST|

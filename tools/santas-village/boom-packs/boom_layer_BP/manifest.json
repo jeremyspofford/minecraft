@@ -1,0 +1,45 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Boom Layer",
+    "description": "Kid world only: turns the block under the surface into TNT, 100x100 zones per TNT kind.",
+    "uuid": "3b0f6a52-8c1d-4e27-9a64-5d2e8f1c7b21",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "script",
+      "language": "javascript",
+      "uuid": "3b0f6a52-8c1d-4e27-9a64-5d2e8f1c7b22",
+      "version": [
+        1,
+        1,
+        0
+      ],
+      "entry": "scripts/layer.js"
+    }
+  ],
+  "dependencies": [
+    {
+      "module_name": "@minecraft/server",
+      "version": "2.10.0"
+    },
+    {
+      "uuid": "3b0f6a52-8c1d-4e27-9a64-5d2e8f1c7b01",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ]
+}

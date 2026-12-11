@@ -1,0 +1,24 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "cw:coaster_car",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/cw_train_car"
+   },
+   "geometry": {
+    "default": "geometry.cw_coaster_car"
+   },
+   "render_controllers": [
+    "controller.render.cw_train"
+   ],
+   "spawn_egg": {
+    "base_color": "#cd1e1e",
+    "overlay_color": "#ecedee"
+   }
+  }
+ }
+}

@@ -1,0 +1,50 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Frostfire LAB test driver",
+  "description": "LAB ONLY: simulated players for testing. Never install on a live world.",
+  "uuid": "f7602803-27cb-40ef-8aae-ca90dd13a78f",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "ccbf7a6f-a98d-4cbf-a44f-388bf5d5ad8e",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "1e50f33d-5c2e-4fc8-b081-0b79eda57f6e",
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "entry": "scripts/main.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "module_name": "@minecraft/server",
+   "version": "beta"
+  },
+  {
+   "module_name": "@minecraft/server-gametest",
+   "version": "beta"
+  }
+ ]
+}

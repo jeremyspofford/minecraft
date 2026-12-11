@@ -1,0 +1,37 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "cw:coaster_car",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/cw_train_car"
+   },
+   "geometry": {
+    "default": "geometry.cw_coaster_car"
+   },
+   "render_controllers": [
+    "controller.render.cw_train"
+   ],
+   "spawn_egg": {
+    "base_color": "#cd1e1e",
+    "overlay_color": "#ecedee"
+   },
+   "animations": {
+    "tilt": "animation.cw_coaster_car.tilt"
+   },
+   "scripts": {
+    "pre_animation": [
+     "v.k = math.clamp(q.delta_time * 20, 0, 1);",
+     "v.p = math.lerp(v.p ?? q.property('cw:pitch'), q.property('cw:pitch'), v.k);",
+     "v.r = math.lerp(v.r ?? q.property('cw:roll'), q.property('cw:roll'), v.k);"
+    ],
+    "animate": [
+     "tilt"
+    ]
+   }
+  }
+ }
+}

@@ -1,0 +1,17 @@
+tickingarea add circle -336 64 347 4 santas_village
+#sleep 12
+structure load santas:deck_0_0 -384 62 300
+structure load santas:deck_0_48 -384 62 348
+structure load santas:deck_48_0 -336 62 300
+structure load santas:deck_48_48 -336 62 348
+structure load santas:elf_a -374 64 355
+structure load santas:elf_b -336 64 355
+#sleep 4
+scriptevent claude:sign -341 64 305 N spruce Santa's Village|-336 64 305|Workshop & market|Waterfront
+scriptevent claude:sign -366 64 328 S spruce Toy Workshop|Santa's Village
+scriptevent claude:sign -309 64 328 S spruce Reindeer Lodge|Santa's Village
+scriptevent claude:sign -370 64 354 S spruce Cocoa Cabin|Santa's Village
+scriptevent claude:sign -306 64 354 S spruce Gift Shop|Santa's Village
+testforblock -336 63 305 polished_andesite
+#sleep 3
+tickingarea remove santas_village

@@ -1,0 +1,24 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "cw:lift_cab",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/cw_train_car"
+   },
+   "geometry": {
+    "default": "geometry.cw_lift_cab"
+   },
+   "render_controllers": [
+    "controller.render.cw_train"
+   ],
+   "spawn_egg": {
+    "base_color": "#c8cdd6",
+    "overlay_color": "#e1b428"
+   }
+  }
+ }
+}

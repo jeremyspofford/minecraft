@@ -1,0 +1,87 @@
+{
+  "format_version": "1.21.40",
+  "boom:lightning_tnt": {
+    "sound": "grass"
+  },
+  "boom:fire_tnt": {
+    "sound": "grass"
+  },
+  "boom:mega_tnt": {
+    "sound": "grass"
+  },
+  "boom:frost_tnt": {
+    "sound": "grass"
+  },
+  "boom:chicken_tnt": {
+    "sound": "grass"
+  },
+  "boom:jump_tnt": {
+    "sound": "grass"
+  },
+  "boom:cluster_tnt": {
+    "sound": "grass"
+  },
+  "boom:confetti_tnt": {
+    "sound": "grass"
+  },
+  "boom:garden_tnt": {
+    "sound": "grass"
+  },
+  "boom:glow_tnt": {
+    "sound": "grass"
+  },
+  "boom:bubble_tnt": {
+    "sound": "grass"
+  },
+  "boom:smoke_tnt": {
+    "sound": "grass"
+  },
+  "boom:frog_tnt": {
+    "sound": "grass"
+  },
+  "boom:healing_tnt": {
+    "sound": "grass"
+  },
+  "boom:speed_tnt": {
+    "sound": "grass"
+  },
+  "boom:storm_tnt": {
+    "sound": "grass"
+  },
+  "boom:thunder_tnt": {
+    "sound": "grass"
+  },
+  "boom:zap_tnt": {
+    "sound": "grass"
+  },
+  "boom:vortex_tnt": {
+    "sound": "grass"
+  },
+  "boom:tornado_tnt": {
+    "sound": "grass"
+  },
+  "boom:drill_tnt": {
+    "sound": "grass"
+  },
+  "boom:rainbow_tnt": {
+    "sound": "grass"
+  },
+  "boom:fireworks_tnt": {
+    "sound": "grass"
+  },
+  "boom:treasure_tnt": {
+    "sound": "grass"
+  },
+  "boom:pumpkin_tnt": {
+    "sound": "grass"
+  },
+  "boom:snowman_tnt": {
+    "sound": "grass"
+  },
+  "boom:bunny_tnt": {
+    "sound": "grass"
+  },
+  "boom:volcano_tnt": {
+    "sound": "grass"
+  }
+}

@@ -1,0 +1,8 @@
+entity.santas:santa.name=Santa Claus
+item.spawn_egg.entity.santas:santa.name=Spawn Santa Claus
+entity.santas:mrs_claus.name=Mrs. Claus
+item.spawn_egg.entity.santas:mrs_claus.name=Spawn Mrs. Claus
+entity.santas:elf.name=Workshop Elf
+item.spawn_egg.entity.santas:elf.name=Spawn Workshop Elf
+entity.santas:reindeer.name=Reindeer
+item.spawn_egg.entity.santas:reindeer.name=Spawn Reindeer

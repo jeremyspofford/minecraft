@@ -1,0 +1,13 @@
+Tour Harbor City|-172|63|102|W|spruce|HARBOR|Grand Tour stop|-150, 79, 96|Stairs up
+Tour Pier 63|-50|63|84|E|spruce|PIER 63|Grand Tour stop|-72, 79, 90|Stairs up
+Tour Atlantis Landing|-16|64|111|N|spruce|ATLANTIS|Grand Tour stop|-10, 79, 134|Stairs up
+Tour Metro Central|-32|63|-12|N|spruce|METRO|Grand Tour stop|-38, 95, 10|Stairs up
+Tour Northgate|-32|68|-106|S|spruce|NORTHGATE|Grand Tour stop|-38, 86, -128|Stairs up
+Tour Skyport|50|73|-191|W|spruce|SKYPORT|Grand Tour stop|72, 93, -185|Stairs up
+Tour Stonecross|244|63|-63|S|spruce|STONECROSS|Grand Tour stop|238, 86, -86|Stairs up
+Tour Labyrinth|232|63|-67|N|spruce|LABYRINTH|Labyrinth gate|288,66,-14 east|Stairs up
+Tour Fairground|232|63|-25|N|spruce|FAIRGROUND|Grand Tour stop|238, 86, -2|Stairs up
+Tour Eastvale|244|64|145|S|spruce|EASTVALE|Grand Tour stop|238, 89, 122|Stairs up
+Tour Sunscar Pyramids|398|63|430|S|spruce|PYRAMIDS|Grand Tour stop|392, 97, 408|Stairs up
+Tour Sandport|348|63|446|E|spruce|SANDPORT|Grand Tour stop|326, 91, 452|Stairs up
+Tour Verdant Isle|209|63|453|S|spruce|VERDANT|Grand Tour stop|203, 92, 426|Stairs up

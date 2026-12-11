@@ -1,0 +1,3 @@
+Temple of the Jaguar|219|64|430|E|jungle|TEMPLE OF THE|JAGUAR|186, 64, 430|Climb the stairs
+Port Liana Lighthouse|235|64|391|S|jungle|PORT LIANA|LIGHTHOUSE|Ladder inside|Beam over the bay
+Sun Discs Lever|475|70|424|E|acacia|SUN DISCS|Pull the lever|on the wall|Hall of Pillars

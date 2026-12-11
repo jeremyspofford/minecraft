@@ -1,0 +1,11 @@
+Pandora Gate|162|181|-212|S|birch|PANDORA PEAKS|Floating islands|Bridge north|168, 197, -270
+Pandora Landing|173|197|-268|S|birch|PANDORA PEAKS|Island A|Hometree ahead|162, 197, -292
+Hometree|167|197|-273|S|darkoak|HOMETREE|Giant hollow tree|Stair to canopy|162, 197, -292
+Hallelujah Spire|90|215|-347|E|birch|HALLELUJAH SPIRE|Island B summit|Door: east side|72, 215, -352
+Banshee Roost|96|189|-249|S|darkoak|BANSHEE ROOST|Aircraft pad|Lights: lever|92, 189, -262
+Island C|246|191|-335|W|birch|ISLAND C|Waterfall heights|Ponds + falls|262, 191, -348
+Island E|244|187|-241|S|birch|ISLAND E|Crystal Grotto|Stair: west side|240, 174, -262
+Hometree rune lever|161|197|-283|S|spruce|RUNE LIGHTS|Lever: glow floor|Hometree hall|Flip the lever
+Roost landing lights lever|91|189|-252|S|darkoak|LANDING LIGHTS|Lever: pad lights|Banshee Roost|Flip to switch
+Grotto light show lever|233|174|-261|E|spruce|CRYSTAL SHOW|Lever: light show|Flip to run|the lights
+Crystal Grotto|217|187|-265|W|spruce|CRYSTAL GROTTO|Island E stair|240, 173, -262|Light show inside

@@ -1,0 +1,44 @@
+{
+  "format_version": "1.10.0",
+  "render_controllers": {
+    "controller.render.boom_primed": {
+      "arrays": {
+        "textures": {
+          "Array.kinds": [
+            "Texture.k0",
+            "Texture.k1",
+            "Texture.k2",
+            "Texture.k3",
+            "Texture.k4",
+            "Texture.k5",
+            "Texture.k6",
+            "Texture.k7",
+            "Texture.k8",
+            "Texture.k9",
+            "Texture.k10",
+            "Texture.k11",
+            "Texture.k12",
+            "Texture.k13",
+            "Texture.k14",
+            "Texture.k15"
+          ]
+        }
+      },
+      "geometry": "Geometry.default",
+      "materials": [
+        {
+          "*": "Material.default"
+        }
+      ],
+      "textures": [
+        "Array.kinds[q.property('boom:kind')]"
+      ],
+      "overlay_color": {
+        "r": 1.0,
+        "g": 1.0,
+        "b": 1.0,
+        "a": "math.mod(q.life_time, 0.5) < 0.25 ? 0.55 : 0.0"
+      }
+    }
+  }
+}

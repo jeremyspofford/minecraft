@@ -1,0 +1,5 @@
+Coral Gardens|-53|28|205|N|spruce|CORAL GARDENS|Atlantis dome|-53, 28, 199|West of the centre
+Observatory|-89|28|205|N|spruce|OBSERVATORY|Atlantis dome|-89, 28, 199|Far west dome
+Pearl Market|37|28|205|N|spruce|PEARL MARKET|Atlantis dome|37, 28, 199|East of the centre
+Dive Dock|75|28|204|N|spruce|DIVE DOCK|Atlantis dome|73, 28, 199|Moon pool here
+Dive Entrance|80|28|204|N|spruce|DIVE ENTRANCE|Swim in from sea|103, 27, 199|Beacon pillar

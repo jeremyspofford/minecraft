@@ -1,0 +1,36 @@
+{
+  "format_version": "1.21.90",
+  "minecraft:block": {
+    "description": {
+      "identifier": "boom:glow_tnt",
+      "menu_category": {
+        "category": "items"
+      }
+    },
+    "components": {
+      "minecraft:geometry": "minecraft:geometry.full_block",
+      "minecraft:material_instances": {
+        "*": {
+          "texture": "boom_glow_side",
+          "render_method": "opaque"
+        },
+        "up": {
+          "texture": "boom_glow_top",
+          "render_method": "opaque"
+        },
+        "down": {
+          "texture": "boom_glow_bottom",
+          "render_method": "opaque"
+        }
+      },
+      "minecraft:destructible_by_mining": {
+        "seconds_to_destroy": 0
+      },
+      "minecraft:destructible_by_explosion": {
+        "explosion_resistance": 0
+      },
+      "minecraft:map_color": "#f0a944",
+      "boom:tnt": {}
+    }
+  }
+}

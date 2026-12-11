@@ -1,0 +1,177 @@
+fill 163 182 -201 163 203 -201 air replace ladder
+fill 163 183 -197 163 200 -197 air replace light_block
+fill 162 181 -192 164 181 -192 quartz_block
+fill 162 181 -184 164 181 -184 quartz_bricks
+fill 162 181 -183 164 181 -183 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+setblock 161 181 -183 quartz_slab ["minecraft:vertical_half"="bottom"]
+setblock 165 181 -183 quartz_slab ["minecraft:vertical_half"="bottom"]
+fill 161 184 -202 162 185 -202 quartz_block replace glass
+fill 161 184 -192 162 185 -192 quartz_block replace glass
+fill 161 189 -202 162 190 -202 quartz_block replace glass
+fill 161 189 -192 162 190 -192 quartz_block replace glass
+fill 161 194 -202 162 195 -202 quartz_block replace glass
+fill 161 194 -192 162 195 -192 quartz_block replace glass
+fill 161 199 -202 162 200 -202 quartz_block replace glass
+fill 161 199 -192 162 200 -192 quartz_block replace glass
+fill 159 183 -202 160 185 -202 glass
+fill 166 183 -202 167 185 -202 glass
+fill 162 183 -202 164 185 -202 glass
+fill 159 183 -192 160 185 -192 glass
+fill 166 183 -192 167 185 -192 glass
+fill 158 183 -201 158 185 -200 glass
+fill 158 183 -194 158 185 -193 glass
+fill 158 183 -198 158 185 -196 glass
+fill 168 183 -201 168 185 -200 glass
+fill 168 183 -194 168 185 -193 glass
+fill 168 183 -198 168 185 -196 glass
+fill 159 188 -202 160 190 -202 glass
+fill 166 188 -202 167 190 -202 glass
+fill 162 188 -202 164 190 -202 glass
+fill 159 188 -192 160 190 -192 glass
+fill 166 188 -192 167 190 -192 glass
+fill 162 188 -192 164 190 -192 glass
+fill 158 188 -201 158 190 -200 glass
+fill 158 188 -194 158 190 -193 glass
+fill 158 188 -198 158 190 -196 glass
+fill 168 188 -201 168 190 -200 glass
+fill 168 188 -194 168 190 -193 glass
+fill 168 188 -198 168 190 -196 glass
+fill 159 193 -202 160 195 -202 glass
+fill 166 193 -202 167 195 -202 glass
+fill 162 193 -202 164 195 -202 glass
+fill 159 193 -192 160 195 -192 glass
+fill 166 193 -192 167 195 -192 glass
+fill 162 193 -192 164 195 -192 glass
+fill 158 193 -201 158 195 -200 glass
+fill 158 193 -194 158 195 -193 glass
+fill 158 193 -198 158 195 -196 glass
+fill 168 193 -201 168 195 -200 glass
+fill 168 193 -194 168 195 -193 glass
+fill 168 193 -198 168 195 -196 glass
+fill 159 198 -202 167 202 -202 glass
+fill 163 198 -202 163 202 -202 quartz_pillar
+fill 159 198 -192 167 202 -192 glass
+fill 163 198 -192 163 202 -192 quartz_pillar
+fill 158 198 -201 158 202 -193 glass
+fill 158 198 -197 158 202 -197 quartz_pillar
+fill 168 198 -201 168 202 -193 glass
+fill 168 198 -197 168 202 -197 quartz_pillar
+fill 159 186 -201 167 186 -193 smooth_quartz
+fill 159 191 -201 167 191 -193 smooth_quartz
+fill 159 196 -201 167 196 -193 smooth_quartz
+fill 159 186 -198 160 186 -194 air
+fill 161 191 -199 162 191 -196 air
+fill 159 196 -198 160 196 -194 air
+fill 159 182 -194 160 182 -194 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 183 -195 160 183 -195 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 182 -195 160 182 -195 smooth_quartz
+fill 159 184 -196 160 184 -196 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 182 -196 160 183 -196 smooth_quartz
+fill 159 185 -197 160 185 -197 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 182 -197 160 184 -197 smooth_quartz
+fill 159 186 -198 160 186 -198 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 182 -198 160 185 -198 smooth_quartz
+fill 161 187 -199 162 187 -199 quartz_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+fill 161 188 -198 162 188 -198 quartz_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+fill 161 187 -198 162 187 -198 smooth_quartz
+fill 161 189 -197 162 189 -197 quartz_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+fill 161 187 -197 162 188 -197 smooth_quartz
+fill 161 190 -196 162 190 -196 quartz_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+fill 161 187 -196 162 189 -196 smooth_quartz
+fill 161 191 -195 162 191 -195 quartz_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+fill 161 187 -195 162 190 -195 smooth_quartz
+fill 159 192 -194 160 192 -194 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 193 -195 160 193 -195 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 192 -195 160 192 -195 smooth_quartz
+fill 159 194 -196 160 194 -196 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 192 -196 160 193 -196 smooth_quartz
+fill 159 195 -197 160 195 -197 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 192 -197 160 194 -197 smooth_quartz
+fill 159 196 -198 160 196 -198 quartz_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+fill 159 192 -198 160 195 -198 smooth_quartz
+fill 161 187 -194 161 187 -194 iron_bars
+fill 159 187 -193 160 187 -193 iron_bars
+fill 163 192 -199 163 192 -196 iron_bars
+fill 161 192 -200 162 192 -200 iron_bars
+fill 160 192 -199 160 192 -199 iron_bars
+fill 161 197 -198 161 197 -194 iron_bars
+fill 159 197 -193 160 197 -193 iron_bars
+fill 162 182 -200 164 182 -193 red_carpet
+fill 163 182 -199 166 182 -199 spruce_planks
+setblock 163 183 -199 lantern
+setblock 166 183 -199 lantern
+fill 163 182 -201 166 183 -201 bookshelf
+setblock 167 182 -197 spruce_stairs ["weirdo_direction"=0,"upside_down_bit"=false]
+setblock 167 182 -195 spruce_stairs ["weirdo_direction"=0,"upside_down_bit"=false]
+setblock 167 182 -193 spruce_stairs ["weirdo_direction"=0,"upside_down_bit"=false]
+setblock 167 182 -196 azalea
+setblock 167 182 -194 azalea
+setblock 161 182 -201 azalea
+setblock 163 185 -194 lantern ["hanging"=true]
+setblock 163 185 -197 lantern ["hanging"=true]
+setblock 166 185 -197 lantern ["hanging"=true]
+setblock 166 185 -194 lantern ["hanging"=true]
+setblock 164 185 -200 lantern ["hanging"=true]
+fill 163 187 -201 167 187 -193 light_gray_carpet
+fill 163 187 -197 167 189 -197 white_stained_glass
+fill 165 187 -197 165 188 -197 air
+fill 164 187 -201 166 187 -201 spruce_planks
+setblock 165 188 -201 black_concrete
+setblock 165 187 -200 dark_oak_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+fill 167 187 -201 167 188 -199 bookshelf
+fill 164 187 -195 166 187 -194 spruce_planks
+setblock 164 187 -196 spruce_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+setblock 164 187 -193 spruce_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+setblock 165 187 -196 spruce_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+setblock 165 187 -193 spruce_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+setblock 166 187 -196 spruce_stairs ["weirdo_direction"=3,"upside_down_bit"=false]
+setblock 166 187 -193 spruce_stairs ["weirdo_direction"=2,"upside_down_bit"=false]
+setblock 163 187 -194 spruce_stairs ["weirdo_direction"=1,"upside_down_bit"=false]
+setblock 167 187 -194 spruce_stairs ["weirdo_direction"=0,"upside_down_bit"=false]
+setblock 164 190 -199 lantern ["hanging"=true]
+setblock 166 190 -199 lantern ["hanging"=true]
+setblock 164 190 -195 lantern ["hanging"=true]
+setblock 166 190 -195 lantern ["hanging"=true]
+fill 163 192 -201 167 192 -193 gray_carpet
+fill 163 192 -199 164 193 -199 light_gray_wool
+fill 166 192 -199 167 193 -199 light_gray_wool
+fill 163 192 -196 164 193 -196 light_gray_wool
+fill 166 192 -196 167 193 -196 light_gray_wool
+fill 163 192 -201 163 192 -200 spruce_planks
+setblock 163 193 -201 black_concrete
+setblock 164 192 -201 birch_stairs ["weirdo_direction"=0,"upside_down_bit"=false]
+fill 167 192 -201 167 192 -200 spruce_planks
+setblock 167 193 -201 black_concrete
+setblock 166 192 -201 birch_stairs ["weirdo_direction"=1,"upside_down_bit"=false]
+fill 163 192 -198 163 192 -197 spruce_planks
+setblock 163 193 -198 black_concrete
+setblock 164 192 -198 birch_stairs ["weirdo_direction"=0,"upside_down_bit"=false]
+fill 167 192 -198 167 192 -197 spruce_planks
+setblock 167 193 -198 black_concrete
+setblock 166 192 -198 birch_stairs ["weirdo_direction"=1,"upside_down_bit"=false]
+fill 163 192 -195 163 192 -194 spruce_planks
+setblock 163 193 -195 black_concrete
+setblock 164 192 -195 birch_stairs ["weirdo_direction"=0,"upside_down_bit"=false]
+fill 167 192 -195 167 192 -194 spruce_planks
+setblock 167 193 -195 black_concrete
+setblock 166 192 -195 birch_stairs ["weirdo_direction"=1,"upside_down_bit"=false]
+setblock 165 195 -200 lantern ["hanging"=true]
+setblock 165 195 -197 lantern ["hanging"=true]
+setblock 165 195 -194 lantern ["hanging"=true]
+fill 161 196 -199 166 196 -195 dark_oak_planks
+setblock 163 197 -197 cartography_table
+setblock 164 197 -199 lectern
+setblock 162 197 -199 lectern
+setblock 164 197 -195 lectern
+setblock 162 197 -195 lectern
+setblock 166 197 -200 azalea
+setblock 166 197 -194 azalea
+setblock 159 197 -201 azalea
+setblock 163 203 -197 chain
+setblock 163 202 -197 chain
+setblock 163 201 -197 chain
+setblock 163 200 -197 lantern ["hanging"=true]
+setblock 161 203 -200 lantern ["hanging"=true]
+setblock 165 203 -200 lantern ["hanging"=true]
+setblock 161 203 -194 lantern ["hanging"=true]
+setblock 165 203 -194 lantern ["hanging"=true]

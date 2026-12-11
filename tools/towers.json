@@ -1,0 +1,82 @@
+[
+ {
+  "idx": 1,
+  "x": 82,
+  "z": -210,
+  "w": 14,
+  "d": 15,
+  "floors": 8,
+  "frame": "white_concrete",
+  "glass": "pink_stained_glass"
+ },
+ {
+  "idx": 2,
+  "x": 104,
+  "z": -184,
+  "w": 13,
+  "d": 13,
+  "floors": 7,
+  "frame": "pink_concrete",
+  "glass": "white_stained_glass"
+ },
+ {
+  "idx": 3,
+  "x": 128,
+  "z": -210,
+  "w": 15,
+  "d": 12,
+  "floors": 5,
+  "frame": "light_blue_concrete",
+  "glass": "glass"
+ },
+ {
+  "idx": 4,
+  "x": 192,
+  "z": -210,
+  "w": 15,
+  "d": 12,
+  "floors": 8,
+  "frame": "yellow_concrete",
+  "glass": "white_stained_glass"
+ },
+ {
+  "idx": 5,
+  "x": 212,
+  "z": -184,
+  "w": 15,
+  "d": 13,
+  "floors": 8,
+  "frame": "lime_concrete",
+  "glass": "glass"
+ },
+ {
+  "idx": 6,
+  "x": 182,
+  "z": -184,
+  "w": 13,
+  "d": 12,
+  "floors": 7,
+  "frame": "magenta_concrete",
+  "glass": "pink_stained_glass"
+ },
+ {
+  "idx": 7,
+  "x": 82,
+  "z": -184,
+  "w": 14,
+  "d": 14,
+  "floors": 5,
+  "frame": "white_concrete",
+  "glass": "pink_stained_glass"
+ },
+ {
+  "idx": 8,
+  "x": 226,
+  "z": -210,
+  "w": 14,
+  "d": 13,
+  "floors": 8,
+  "frame": "pink_concrete",
+  "glass": "white_stained_glass"
+ }
+]

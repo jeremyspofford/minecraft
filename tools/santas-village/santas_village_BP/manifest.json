@@ -1,0 +1,39 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Santa's Village",
+    "description": "Waterfront Christmas village and the KidWorld elf",
+    "uuid": "f5556943-a2f9-45d4-8eb3-fc020b1900c6",
+    "version": [
+      1,
+      1,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "data",
+      "uuid": "699f54bc-2581-4ec4-87ee-e3920cde7cdf",
+      "version": [
+        1,
+        1,
+        0
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "uuid": "af1b505a-066e-4ad7-a98c-0c29b513296f",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

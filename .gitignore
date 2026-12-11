@@ -1,0 +1,17 @@
+# Live data and personal files stay out of git.
+/server/
+/backups/
+/reports/
+/fixes/
+/.claude/
+/CHEATSHEET.md
+local.env
+*.local
+/ai-builder/node_modules/
+/ai-builder/queue/
+/ai-builder/staging/
+/tools/pylibs/
+/tools/lab-extra-packs/
+__pycache__/
+*.pyc
+deploy.*/

@@ -1,0 +1,24 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "santas:santa",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "default": "textures/entity/winter_palette"
+      },
+      "geometry": {
+        "default": "geometry.santas_santa"
+      },
+      "render_controllers": [
+        "controller.render.default"
+      ],
+      "spawn_egg": {
+        "base_color": "#a01d30",
+        "overlay_color": "#fbf0cf"
+      }
+    }
+  }
+}

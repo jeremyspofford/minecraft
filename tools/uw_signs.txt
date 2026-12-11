@@ -1,0 +1,6 @@
+Metro Hub|-14|45|5|E|spruce|METRO HUB|Underworld Line|-8, 45, 0|Trains go DOWN
+Underworld|-14|45|-6|E|spruce|THE UNDERWORLD|Ride to Erebus|22, -52, 0|From the hub
+Lumen Terraces|22|21|99|S|spruce|LUMEN TERRACES|Crimson gardens|22, 21, 104|Underworld Line
+Crystal Reach|22|-3|5|N|spruce|CRYSTAL REACH|Soul cathedrals|22, -3, 0|Underworld Line
+Forgeheart|22|-27|99|S|spruce|FORGEHEART|Fortress of fire|22, -27, 104|Underworld Line
+Erebus|22|-51|5|N|spruce|EREBUS|Capital of Hell|22, -51, 0|Underworld Line

@@ -1,0 +1,48 @@
+{
+  "format_version": "1.21.130",
+  "minecraft:crafting_items_catalog": {
+    "categories": [
+      {
+        "category_name": "items",
+        "groups": [
+          {
+            "group_identifier": {
+              "icon": "boom:lightning_tnt",
+              "name": "boom:itemGroup.name.tnt"
+            },
+            "items": [
+              "boom:lightning_tnt",
+              "boom:fire_tnt",
+              "boom:mega_tnt",
+              "boom:frost_tnt",
+              "boom:chicken_tnt",
+              "boom:jump_tnt",
+              "boom:cluster_tnt",
+              "boom:confetti_tnt",
+              "boom:garden_tnt",
+              "boom:glow_tnt",
+              "boom:bubble_tnt",
+              "boom:smoke_tnt",
+              "boom:frog_tnt",
+              "boom:healing_tnt",
+              "boom:speed_tnt",
+              "boom:storm_tnt",
+              "boom:thunder_tnt",
+              "boom:zap_tnt",
+              "boom:vortex_tnt",
+              "boom:tornado_tnt",
+              "boom:drill_tnt",
+              "boom:rainbow_tnt",
+              "boom:fireworks_tnt",
+              "boom:treasure_tnt",
+              "boom:pumpkin_tnt",
+              "boom:snowman_tnt",
+              "boom:bunny_tnt",
+              "boom:volcano_tnt"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

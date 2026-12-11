@@ -1,0 +1,36 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "cw:train_car",
+   "materials": {
+    "default": "entity_alphatest"
+   },
+   "textures": {
+    "default": "textures/entity/cw_train_car"
+   },
+   "geometry": {
+    "default": "geometry.cw_train_car"
+   },
+   "render_controllers": [
+    "controller.render.cw_train"
+   ],
+   "spawn_egg": {
+    "base_color": "#1e4ea8",
+    "overlay_color": "#ecedee"
+   },
+   "animations": {
+    "tilt": "animation.cw_train_car.tilt"
+   },
+   "scripts": {
+    "pre_animation": [
+     "v.k = math.clamp(q.delta_time * 20, 0, 1);",
+     "v.p = math.lerp(v.p ?? q.property('cw:pitch'), q.property('cw:pitch'), v.k);"
+    ],
+    "animate": [
+     "tilt"
+    ]
+   }
+  }
+ }
+}

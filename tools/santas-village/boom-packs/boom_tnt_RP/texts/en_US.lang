@@ -1,0 +1,16 @@
+entity.boom:primed_tnt.name=Lit TNT
+tile.boom:lightning_tnt.name=Lightning TNT
+tile.boom:fire_tnt.name=Fire TNT
+tile.boom:mega_tnt.name=Mega TNT
+tile.boom:frost_tnt.name=Frost TNT
+tile.boom:chicken_tnt.name=Chicken TNT
+tile.boom:jump_tnt.name=Jump TNT
+tile.boom:cluster_tnt.name=Cluster TNT
+tile.boom:confetti_tnt.name=Confetti TNT
+tile.boom:garden_tnt.name=Garden TNT
+tile.boom:glow_tnt.name=Glow TNT
+tile.boom:bubble_tnt.name=Bubble TNT
+tile.boom:smoke_tnt.name=Smoke TNT
+tile.boom:frog_tnt.name=Frog TNT
+tile.boom:healing_tnt.name=Healing TNT
+tile.boom:speed_tnt.name=Speed TNT

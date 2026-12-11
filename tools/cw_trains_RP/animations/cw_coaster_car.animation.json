@@ -1,0 +1,24 @@
+{
+ "format_version": "1.8.0",
+ "animations": {
+  "animation.cw_coaster_car.tilt": {
+   "loop": true,
+   "bones": {
+    "cw_pitch": {
+     "rotation": [
+      "v.p",
+      0,
+      0
+     ]
+    },
+    "cw_roll": {
+     "rotation": [
+      0,
+      0,
+      "-v.r"
+     ]
+    }
+   }
+  }
+ }
+}

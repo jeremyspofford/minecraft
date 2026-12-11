@@ -1,0 +1,491 @@
+#!/usr/bin/env python3
+"""The Underworld: a huge hollow under the south side of Metro Central, entered from the subway hub by the Underworld Line, a helical track along the wall (see UNDERWORLD_PLAN.md).
+usage: underworld_build.py <outdir> [preview]   -> structures/cw/uw_<i>_<j>.mcstructure + place_cmds.txt (+ rails.json, path for the train data).
+Canvas (harbor_build) with tile origin x0=-36+30i, z0=-10+30j, struct origin y -58 (YOFF 115): g(y) = y - 57.   Surface protections (PROT/OCC) are disabled: we only write below y47."""
+import json, math, os, random, bisect, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+import harbor_build as H
+import bldg, uw_path as UP
+from bldg import stair, slab
+H.CX, H.CZ, H.YOFF = -21, 5, 115
+H.PROT = set(); H.OCC = set(); H.wet = lambda x, z: False
+Y0 = -58
+CU, RT = UP.CU, UP.RT
+VOID_R, FLOOR_Y = 46.0, -56
+def g(y): return y - 57
+def rr(x, z): return math.hypot(x - CU[0], z - CU[1])
+def noise(x, z, s=1):
+    h = (x * 73856093 ^ z * 19349663 ^ s * 83492791) & 0xffffffff; return ((h * 2654435761) & 0xffff) / 65535.0
+def vnoise(x, z, sc, s=1):
+    fx, fz = x / sc, z / sc; x0, z0 = math.floor(fx), math.floor(fz); tx, tz = fx - x0, fz - z0
+    tx, tz = tx * tx * (3 - 2 * tx), tz * tz * (3 - 2 * tz)
+    a, b, c, d = noise(x0, z0, s), noise(x0 + 1, z0, s), noise(x0, z0 + 1, s), noise(x0 + 1, z0 + 1, s)
+    return (a * (1 - tx) + b * tx) * (1 - tz) + (c * (1 - tx) + d * tx) * tz
+def ceil_y(x, z):                                          # last air block of the void at (x,z): 36 in the middle, lower toward the wall
+    r = rr(x, z); return int(36 - (max(0.0, r - 28) / 18.0) ** 2 * 7 + (vnoise(x, z, 6, 2) - 0.5) * 2)
+def in_void(x, z, m=0.0): return rr(x, z) <= VOID_R - m + (vnoise(x, z, 9, 3) - 0.5) * 1.6
+
+CELLS, YS, SS, STRAIGHT = UP.build_path()
+def floor_at_s(s):
+    i = bisect.bisect_left(SS, s); i = min(max(i, 0), len(SS) - 1); return YS[i]
+def phi_of(x, z): return math.atan2(x - CU[0], -(z - CU[1])) % (2 * math.pi)
+def station_of(s):                                         # (k, offset from the centre) when s is inside a station flat, else None
+    for k in range(1, 5):
+        c = UP.STOPS[k][1]
+        if abs(s - c) <= UP.FLAT / 2 + 4: return k, s - c
+    return None
+
+def cavity(cv):
+    for x in range(CU[0] - 50, CU[0] + 51):
+        for z in range(CU[1] - 50, CU[1] + 51):
+            if not in_void(x, z): continue
+            yc = ceil_y(x, z)
+            cv.fill(x, g(FLOOR_Y + 1), z, x, g(yc), z, "air")
+            cv.set(x, g(FLOOR_Y), z, "polished_basalt" if noise(x, z, 4) < 0.7 else ("smooth_basalt" if noise(x, z, 5) < 0.6 else "deepslate_tiles"))
+            if noise(x, z, 6) < 0.012: cv.set(x, g(yc + 1), z, "glowstone")                  # stars in the ceiling
+            elif noise(x, z, 7) < 0.02 and yc > 20: cv.fill(x, g(yc - 2 - int(noise(x, z, 8) * 3)), z, x, g(yc), z, "dripstone_block")     # stalactites
+
+def groove(cv, rails):
+    """the helical ledge: for every turn the annulus r 45..57 is carved 7 high above its floor (floor from the path heights); station arcs are wider/higher with a platform"""
+    for x in range(CU[0] - 62, CU[0] + 63):
+        for z in range(CU[1] - 62, CU[1] + 63):
+            r = rr(x, z)
+            if r < 37 or r > 64: continue
+            ph = phi_of(x, z)
+            for j in range(0, 8):
+                s = UP.S_T + RT * (ph + 2 * math.pi * j)
+                if s < UP.S_T + 4 or s > UP.S_END + 4: continue
+                y = floor_at_s(s); st = station_of(s)
+                if st is None:
+                    if r < 45 or r > 57.5: continue
+                    cv.fill(x, g(y + 1), z, x, g(y + 7), z, "air")
+                    if abs(r - RT) <= 1.5: cv.set(x, g(y), z, "gravel")
+                    elif r < 51: cv.set(x, g(y), z, "polished_andesite")
+                    else: cv.set(x, g(y), z, "stone_bricks")
+                    if r >= 47: cv.set(x, g(y - 1), z, "stone")                                  # support under the bed/ledge (natural caves below would let the gravel fall)
+                    if r < 46: cv.set(x, g(y + 1), z, "stone_brick_wall")
+                    if 44.9 < r < 45.9 and int(s) % 8 == 0: cv.set(x, g(y + 2), z, 'lantern ["hanging"=false]')
+                else:                                              # station arc: wide hall 38..60, 10 high; platform r 40..50 over the void
+                    if r < 38 or r > 60.5: continue
+                    cv.fill(x, g(y + 1), z, x, g(y + 10), z, "air")
+                    if r >= 47: cv.set(x, g(y - 1), z, "stone")
+                    if abs(r - RT) <= 1.5: cv.set(x, g(y), z, "gravel")
+                    elif r < 51:
+                        cv.set(x, g(y), z, "yellow_concrete" if r > 48.6 else ("polished_andesite" if (int(x) + int(z)) % 5 else "smooth_stone"))
+                        if r > 40 + 0.0 and r < 41.0 and not (st[0] == 4 and abs(x - CU[0]) <= 2): cv.fill(x, g(y + 1), z, x, g(y + 1), z, "iron_bars")
+                    else: cv.set(x, g(y), z, "polished_andesite" if (x + z) % 5 else "smooth_stone")
+                    if r < 40.9 and not (st[0] == 4 and abs(x - CU[0]) <= 2): cv.set(x, g(y + 1), z, "iron_bars")
+                    if r > 58 and int(s) % 6 == 0: cv.set(x, g(y + 4), z, 'lantern ["hanging"=false]')
+    # rails
+    for i, (c, y) in enumerate(zip(CELLS, YS)):
+        if i < 2: continue
+        rails.append((c[0], y, c[1]))
+    for i in range(1, len(CELLS) - 1):
+        x, z = CELLS[i]; y = YS[i]
+        pd = (CELLS[i - 1][0] - x, CELLS[i - 1][1] - z); nd = (CELLS[i + 1][0] - x, CELLS[i + 1][1] - z)
+        nm = {(1, 0): "E", (-1, 0): "W", (0, 1): "S", (0, -1): "N"}
+        a, b = nm[pd], nm[nd]; sset = frozenset([a, b])
+        shape = {frozenset("NS"): 0, frozenset("EW"): 1, frozenset("SE"): 6, frozenset("SW"): 7, frozenset("NW"): 8, frozenset("NE"): 9}[sset]
+        if YS[i + 1] != y or YS[i - 1] != y:                       # the lower cell of a step ascends toward its higher neighbour (straight cells only by construction)
+            hi = a if YS[i - 1] > y else b
+            if YS[i - 1] == y + 1 or YS[i + 1] == y + 1: shape = {"E": 2, "W": 3, "N": 4, "S": 5}[hi]
+        cv.set(x, g(y + 1), z, f'rail ["rail_direction"={shape}]')
+        cv.set(x, g(y), z, "gravel")
+
+# ------------------------------------------------------------------------------------------------------------------ districts, city, features
+bldg.PALETTES["blackstone"] = ("polished_blackstone_bricks", "orange_stained_glass", "blackstone")
+bldg.PALETTES["basalt"] = ("polished_basalt", "yellow_stained_glass", "smooth_basalt")
+bldg.PALETTES["crystal"] = ("calcite", "purple_stained_glass", "amethyst_block")
+bldg.PALETTES["deepslate"] = ("deepslate_bricks", "yellow_stained_glass", "polished_deepslate")
+bldg.PALETTES["slate"] = ("stone_bricks", "orange_stained_glass", "polished_andesite")
+bldg.PALETTES["tuff"] = ("polished_tuff", "light_blue_stained_glass", "smooth_stone")
+RECT = None                                                      # active building region (x1,z1,x2,z2) or a predicate for lot_free
+_orig = H.lot_free
+def lot_free(x1, z1, x2, z2, margin=1):
+    if RECT is not None:
+        for (x, z) in ((x1 + 1, z1 + 1), (x2 - 1, z1 + 1), (x1 + 1, z2 - 2), (x2 - 1, z2 - 2)):
+            if not RECT(x, z): return False
+    return _orig(x1, z1, x2, z2, margin)
+H.lot_free = lot_free
+
+def mushroom(cv, x, z, y0, rng):
+    h = rng.randint(4, 8); cv.fill(x, g(y0 + 1), z, x, g(y0 + h), z, "mushroom_stem"); r = 2 if h < 6 else 3
+    for dx in range(-r, r + 1):
+        for dz in range(-r, r + 1):
+            if dx * dx + dz * dz <= r * r + 1: cv.set(x + dx, g(y0 + h + 1), z + dz, "red_mushroom_block" if rng.random() < 0.9 else "mushroom_stem")
+def crystal(cv, x, z, y0, h, rng, block="amethyst_block"):
+    for k in range(h):
+        w = max(0, 2 - k // 3)
+        for dx in range(-w, w + 1):
+            for dz in range(-w, w + 1):
+                if abs(dx) + abs(dz) <= w + (1 if k < 2 else 0): cv.set(x + dx, g(y0 + 1 + k), z + dz, block if (k + dx + dz) % 3 else "purple_stained_glass")
+    cv.set(x, g(y0 + 1 + h), z, "sea_lantern")
+
+def lots(cv, rng, y0, rect, kinds, nmax, fmax=3, radial=False, avenues=False):
+    """greedy lots in rect=(x1,z1,x2,z2); kinds = [('tower'|'house', sizes, pals)]; radial=True packs from the centre outwards with taller towers inside; avenues=True keeps the two avenues clear"""
+    x1, z1, x2, z2 = rect; placed = 0; cands = []
+    for kind, sizes, pals in kinds:
+        for (w, d) in sizes:
+            for x in range(x1, x2 - w, 2):
+                for z in range(z1, z2 - d, 2): cands.append((kind, x, z, w, d, pals))
+    if radial: cands.sort(key=lambda c: (rr(c[1] + c[3] / 2, c[2] + c[4] / 2) + rng.random() * 3, c[0]))
+    else: rng.shuffle(cands)
+    for kind, x, z, w, d, pals in cands:
+        if placed >= nmax: break
+        if avenues and ((x < CU[0] + 4 and x + w > CU[0] - 4) or (z < CU[1] + 4 and z + d > CU[1] - 4)): continue
+        if not lot_free(x - 1, z - 1, x + w + 1, z + d + 2, 0): continue
+        if kind == "tower":
+            F = rng.randint(1, fmax)
+            if radial: F = max(2, min(fmax, int(2 + (40 - rr(x + w / 2, z + d / 2)) / 20.0 * (fmax - 2) + rng.random() * 2)))
+            H.tower_lot(cv, [], [], 0, 0, x, z, w, d, F, rng.choice(pals), rng.choice(("terrace", "stepped", "spire")), rng)
+        else: H.house_lot(cv, [], [], 0, 0, x, z, w, d, rng.choice(pals), rng)
+        placed += 1
+    return placed
+
+def chamber(cv, k, rng):
+    """district behind station k: a hall carved into the rock (36 x 22 x 13) joined to the platform by a wide arch; theme by level"""
+    global RECT
+    south = k in (1, 3); y = UP.LEVELS[k]; H.USED.clear()
+    x1, x2 = 4, 40; z1, z2 = (113, 135) if south else (-34, -10)
+    H.G = g(y)
+    for x in range(x1, x2 + 1):
+        for z in range(z1, z2 + 1):
+            e = min(x - x1, x2 - x, z - z1, z2 - z); hgt = 13 if e >= 3 else (10 if e >= 1 else 7)
+            cv.fill(x, g(y + 1), z, x, g(y + hgt), z, "air")
+            cv.set(x, g(y), z, {1: "moss_block", 2: "smooth_quartz", 3: "polished_blackstone", 4: "polished_deepslate"}[k] if (x + z) % 7 else "stone_bricks")
+    zc = (z1 - 3, z1 + 1) if south else (z2 - 1, z2 + 3)                          # arch through the groove outer wall (r 57..60) and into the hall
+    for x in range(14, 31):
+        for z in range(min(zc), max(zc) + 1):
+            cv.fill(x, g(y + 1), z, x, g(y + 6 - (1 if abs(x - 22) > 6 else 0)), z, "air"); cv.set(x, g(y), z, "polished_andesite")
+    RECT = lambda x, z: x1 + 2 <= x <= x2 - 2 and z1 + 2 <= z <= z2 - 2
+    pals = {1: ["stone", "cottage", "whitewash"], 2: ["pearl", "crystal"], 3: ["blackstone", "basalt"], 4: ["deepslate", "blackstone"]}[k]
+    n1 = lots(cv, rng, y, (x1 + 2, z1 + 2, x2 - 2, z2 - 2), [("house", ((9, 8), (8, 8), (7, 7)), ["stone", "brick", "cottage"] if k == 1 else ["stone", "brick"]), ("tower", ((9, 8), (8, 8)), [p for p in pals if p in bldg.PALETTES])], 9, 2)
+    if k == 1:
+        for _ in range(6):
+            x, z = rng.randint(x1 + 4, x2 - 4), rng.randint(z1 + 4, z2 - 4)
+            if H.lot_free(x - 2, z - 2, x + 2, z + 2, 0): cv.fill(x - 2, g(y), z - 2, x + 2, g(y), z + 2, "moss_block"); mushroom(cv, x, z, y, rng); H.mark(x - 2, z - 2, x + 2, z + 2)
+    if k == 2:
+        for _ in range(5):
+            x, z = rng.randint(x1 + 4, x2 - 4), rng.randint(z1 + 4, z2 - 4)
+            if H.lot_free(x - 2, z - 2, x + 2, z + 2, 0): crystal(cv, x, z, y, rng.randint(5, 9), rng); H.mark(x - 2, z - 2, x + 2, z + 2)
+    if k == 3:                                                                     # lava channel along the hall with a bridge
+        zl = (z1 + z2) // 2
+        for x in range(x1 + 1, x2):
+            for dz in (-1, 0, 1):
+                near = any((x + ax, zl + dz + az) in H.USED for ax in (-1, 0, 1) for az in (-1, 0, 1))   # lava ignites wooden fences/doors next to it
+                if not near and 5 < x - x1 < 31: cv.set(x, g(y), zl + dz, "lava")
+    for x in range(x1 + 3, x2, 6):                                                 # lamp posts along the hall edges
+        for z in (z1 + 2, z2 - 2):
+            if (x, z) not in H.USED: cv.fill(x, g(y + 1), z, x, g(y + 4), z, "iron_bars"); cv.set(x, g(y + 5), z, "sea_lantern")
+    RECT = None
+    return n1
+
+
+# ====================================================================================================== v2 districts (strip-city planner, see district.py)
+import district as D
+CH = {1: dict(x=(-33, 77), z=(113, 141), h=12, th="garden"), 2: dict(x=(-33, 77), z=(-69, -10), h=15, th="crystal"),
+      3: dict(x=(-33, 77), z=(113, 165), h=15, th="forge"), 4: dict(x=(-33, 77), z=(-69, -10), h=15, th="dark")}
+FLOORS = {"garden": lambda x, z: "moss_block" if noise(x, z, 21) < 0.8 else "grass_block", "crystal": lambda x, z: "calcite" if noise(x, z, 22) < 0.85 else "smooth_quartz",
+          "forge": lambda x, z: "blackstone" if noise(x, z, 23) < 0.8 else "polished_blackstone", "dark": lambda x, z: "polished_deepslate" if noise(x, z, 24) < 0.8 else "cobbled_deepslate"}
+def lamp_wall(wall, top):
+    def f(cv, x, z, G): cv.fill(x, G + 1, z, x, G + 3, z, wall); cv.set(x, G + 4, z, top)
+    return f
+TH = {
+  "garden": dict(houses=["cottage", "timber", "whitewash", "stone"], towers=["stone", "white"], tower_p=0.18, hd=(7, 8), hw=(7, 8, 9), td=(8, 9), tw=(8, 9), crowns=["terrace"], garden=True,
+                 street="mossy_stone_bricks", line="stone_bricks", lamp=lamp_wall("stone_brick_wall", "lantern"), fn=lambda x, z: 2),
+  "crystal": dict(houses=["whitewash", "stone"], towers=["white", "glass_blue", "glass_green"], tower_p=0.5, hd=(7, 8), hw=(7, 8), td=(8, 9), tw=(8, 9, 10), crowns=["terrace", "stepped"], garden=True,
+                  street="polished_diorite", line="amethyst_block", lamp=lamp_wall("quartz_pillar", "sea_lantern"), fn=lambda x, z: 3),
+  "forge": dict(houses=["stone", "brick"], towers=["glass_dark", "stone"], tower_p=0.45, hd=(7, 8), hw=(7, 8), td=(8, 9), tw=(8, 9, 10), crowns=["terrace", "stepped"], garden=False,
+                street="polished_blackstone_bricks", line="gilded_blackstone", lamp=lamp_wall("blackstone_wall", "lantern"), fn=lambda x, z: 3),
+  "dark": dict(houses=["stone", "brick"], towers=["deepslate", "blackstone", "slate", "basalt"], tower_p=0.6, hd=(7, 8), hw=(7, 8), td=(8, 9), tw=(8, 9, 10), crowns=["terrace", "stepped"], garden=False,
+               street="deepslate_tiles", line="polished_deepslate", lamp=lamp_wall("deepslate_brick_wall", "soul_lantern"), fn=lambda x, z: 3),
+}
+
+BAND = {'garden': 11, 'crystal': 14, 'forge': 14, 'dark': 14}
+def far_band(c, south, n=14):
+    z1, z2 = c['z']; return (z2 - n - 3, z2 - 3) if south else (z1 + 3, z1 + 3 + n)
+
+def hall_top(h, e): return h if e >= 3 else (h - 3 if e >= 1 else h - 6)
+
+def chamber2(cv, k, rng):
+    """district hall behind station k: carved room joined to the platform by a wide arch, a boulevard from the arch, strips of buildings, theme features, lamps and lights"""
+    c = CH[k]; th = TH[c["th"]]; x1, x2 = c["x"]; z1, z2 = c["z"]; h = c["h"]; y = UP.LEVELS[k]; G = g(y); south = k in (1, 3)
+    H.G = G; H.USED.clear()
+    for x in range(x1, x2 + 1):
+        for z in range(z1, z2 + 1):
+            e = min(x - x1, x2 - x, z - z1, z2 - z)
+            cv.fill(x, G + 1, z, x, G + hall_top(h, e), z, "air"); cv.set(x, G, z, FLOORS[c["th"]](x, z))
+    zc = (z1 - 3, z1 + 1) if south else (z2 - 1, z2 + 3)                          # arch through the groove outer wall (r 57..60) and into the hall
+    for x in range(14, 31):
+        for z in range(min(zc), max(zc) + 1):
+            cv.fill(x, G + 1, z, x, G + 6 - (1 if abs(x - 22) > 6 else 0), z, "air"); cv.set(x, G, z, "polished_andesite")
+    zs0, zs1 = (z1, z2) if south else (z2, z1)                                       # boulevard along the hall from the arch to the far wall
+    zstep = 1 if south else -1
+    for z in range(zs0, zs1 + zstep, zstep):
+        for x in range(CU[0] - 2, CU[0] + 3): cv.set(x, G, z, th["line"] if x == CU[0] else th["street"])
+    for z in range(zs0 + 3 * zstep, zs1, 6 * zstep):
+        for x in (CU[0] - 4, CU[0] + 4): th["lamp"](cv, x, z, G)
+    inside = lambda x, z: x1 + 3 <= x <= x2 - 3 and z1 + 3 <= z <= z2 - 3
+    avenue = lambda x, z: abs(x - CU[0]) <= 4
+    reserved = FEATURES[c["th"]](cv, rng, k, c, G, south)
+    zb = far_band(c, south, BAND[c['th']]); zstart = None if south else zb[1] + 3
+    pl = D.strip_city(cv, rng, G, (x1, z1, x2, z2), inside, th, reserved=reserved, avenue=avenue, zstart=zstart)
+    for x in range(x1 + 6, x2 - 3, 6):                                               # light lattice: invisible lights + a few visible hanging lamps from the ceiling
+        for z in range(z1 + 6, z2 - 3, 6):
+            for dy in (5, 11):
+                if cv.get(x, G + dy, z) == "minecraft:air": cv.set(x, G + dy, z, 'light_block ["block_light_level"=13]')
+    return pl
+
+# ---- theme features (each returns the reserved rectangles that the strips must keep clear).  West block at x1+4.., east block ..x2-4, both in the far band
+def f_garden(cv, rng, k, c, G, south):
+    x1, x2 = c["x"]; z1, z2 = c["z"]; h = c["h"]; res = []
+    zb1, zb2 = far_band(c, south, BAND['garden'])
+    px1, px2 = x2 - 24, x2 - 5                                                        # pond plaza (east)
+    D.basin(cv, px1, zb1, px2, zb2, G, "mossy_stone_bricks"); res.append((px1 - 1, zb1 - 1, px2 + 1, zb2 + 1))
+    for x in range(px1 - 1, px2 + 2):
+        for z in range(zb1 - 1, zb2 + 2):
+            if not (px1 <= x <= px2 and zb1 <= z <= zb2) and cv.get(x, G + 1, z) == "minecraft:air" and noise(x, z, 30) < 0.25: cv.set(x, G + 1, z, "flowering_azalea" if noise(x, z, 31) < 0.5 else "azalea")
+    D.vent_waterfall(cv, (px1 + px2) // 2, (zb1 + zb2) // 2, G + h, G)
+    for dx in range(-1, 2):
+        for dz in range(-1, 2): cv.set((px1 + px2) // 2 + dx, G, (zb1 + zb2) // 2 + dz, "moss_block")
+    gx1, gx2 = x1 + 5, x1 + 26                                                        # mushroom grove (west)
+    res.append((gx1 - 1, zb1 - 1, gx2 + 1, zb2 + 1))
+    for x in range(gx1, gx2 + 1):
+        for z in range(zb1, zb2 + 1): cv.set(x, G, z, "moss_block" if noise(x, z, 32) < 0.8 else "podzol")
+    for _ in range(11): mushroom(cv, rng.randint(gx1 + 2, gx2 - 2), rng.randint(zb1 + 2, zb2 - 2), G + 57, rng)
+    return res
+
+def f_crystal(cv, rng, k, c, G, south):
+    x1, x2 = c["x"]; z1, z2 = c["z"]; res = []
+    zb1, zb2 = far_band(c, south, BAND['crystal'])
+    mx1, mx2 = x2 - 26, x2 - 5                                                        # market plaza (east)
+    for x in range(mx1, mx2 + 1):
+        for z in range(zb1, zb2 + 1): cv.set(x, G, z, "smooth_quartz" if (x + z) % 4 else "polished_diorite")
+    cols = ["pink", "light_blue", "yellow", "lime", "magenta", "cyan"]
+    for i, (sx, sz) in enumerate(((mx1 + 3, zb1 + 3), (mx1 + 10, zb1 + 3), (mx1 + 17, zb1 + 3), (mx1 + 3, zb2 - 3), (mx1 + 10, zb2 - 3), (mx1 + 17, zb2 - 3))): D.stall(cv, sx, sz, G, cols[i % 6])
+    fx, fz = mx1 + 10, (zb1 + zb2) // 2
+    D.basin(cv, fx - 3, fz - 2, fx + 3, fz + 2, G, "quartz_block"); cv.fill(fx, G, fz, fx, G + 3, fz, "quartz_pillar"); cv.set(fx, G + 4, fz, "sea_lantern")
+    res.append((mx1 - 1, zb1 - 1, mx2 + 1, zb2 + 1))
+    gx1, gx2 = x1 + 5, x1 + 26                                                        # crystal garden (west)
+    for x in range(gx1, gx2 + 1):
+        for z in range(zb1, zb2 + 1): cv.set(x, G, z, "amethyst_block" if noise(x, z, 33) < 0.15 else ("calcite" if noise(x, z, 34) < 0.7 else "smooth_quartz"))
+    for _ in range(11): crystal(cv, rng.randint(gx1 + 2, gx2 - 2), rng.randint(zb1 + 2, zb2 - 2), G + 57, rng.randint(6, 12), rng)
+    res.append((gx1 - 1, zb1 - 1, gx2 + 1, zb2 + 1))
+    return res
+
+def f_forge(cv, rng, k, c, G, south):
+    x1, x2 = c["x"]; z1, z2 = c["z"]; res = []
+    zb1, zb2 = far_band(c, south, BAND['forge'])
+    lx1, lx2 = x2 - 24, x2 - 8; lz1, lz2 = zb1 + 2, zb2 - 2                           # the foundry: a lava lake with a basalt cross bridge, kept 3+ blocks from any building
+    D.basin(cv, lx1, lz1, lx2, lz2, G, "polished_blackstone", liquid="lava", wall="polished_blackstone_wall")
+    for x in range(lx1, lx2 + 1): cv.set(x, G, (lz1 + lz2) // 2, "polished_basalt")
+    for z in range(lz1, lz2 + 1): cv.set((lx1 + lx2) // 2, G, z, "polished_basalt")
+    for (x, z) in ((lx1 - 1, lz1 - 1), (lx2 + 1, lz1 - 1), (lx1 - 1, lz2 + 1), (lx2 + 1, lz2 + 1)):
+        cv.fill(x, G + 1, z, x, G + 9, z, "obsidian"); cv.set(x, G + 10, z, "magma_block"); cv.set(x, G + 11, z, "lantern")
+    res.append((lx1 - 4, zb1 - 1, lx2 + 4, zb2 + 1))
+    wx1, wx2 = x1 + 5, x1 + 26; wz1, wz2 = zb1 + 2, zb2 - 2                           # smithy yard with workstations
+    for x in range(wx1, wx2 + 1):
+        for z in range(wz1, wz2 + 1): cv.set(x, G, z, "polished_blackstone_bricks")
+    stations = ["anvil", "blast_furnace", "smithing_table", "grindstone", "iron_block", "smoker", "cauldron", "anvil"]
+    for i, blk in enumerate(stations):
+        sx, sz = wx1 + 3 + (i % 4) * 5, wz1 + 3 + (i // 4) * 6
+        cv.set(sx, G + 1, sz, blk if blk not in ("blast_furnace", "smoker") else blk + ' ["facing_direction"=3]')
+        if blk == "iron_block": cv.fill(sx, G + 2, sz, sx, G + 5, sz, "iron_bars")
+    res.append((wx1 - 1, zb1 - 1, wx2 + 1, zb2 + 1))
+    return res
+
+def f_dark(cv, rng, k, c, G, south):
+    x1, x2 = c["x"]; z1, z2 = c["z"]; res = []
+    zb1, zb2 = far_band(c, south, BAND['dark']); gx, gz = 22, (z1 + 14 if south else z2 - 14)   # the Erebus gate (near the arch)
+    for dx in (-5, 5):
+        cv.fill(gx + dx, G + 1, gz, gx + dx, G + 11, gz, "obsidian")
+        for dy in range(2, 11, 3): cv.set(gx + dx, G + dy, gz, "crying_obsidian")
+    cv.fill(gx - 5, G + 12, gz, gx + 5, G + 12, gz, "obsidian"); cv.set(gx, G + 12, gz, "crying_obsidian")
+    for dx in (-5, 5): cv.set(gx + dx, G + 13, gz, "soul_lantern")
+    for dx in (-2, 0, 2): cv.set(gx + dx, G + 11, gz, 'soul_lantern ["hanging"=true]')
+    mx1, mx2 = x2 - 22, x2 - 5                                                        # night market plaza (east)
+    for x in range(mx1, mx2 + 1):
+        for z in range(zb1, zb2 + 1): cv.set(x, G, z, "polished_blackstone" if (x + z) % 3 else "gilded_blackstone")
+    for i, (sx, sz) in enumerate(((mx1 + 3, zb1 + 3), (mx1 + 8, zb1 + 3), (mx1 + 13, zb1 + 3), (mx1 + 3, zb2 - 3), (mx1 + 8, zb2 - 3), (mx1 + 13, zb2 - 3))): D.stall(cv, sx, sz, G, ["purple", "red", "black", "magenta", "gray", "blue"][i])
+    res.append((mx1 - 1, zb1 - 1, mx2 + 1, zb2 + 1)); res.append((gx - 7, gz - 2, gx + 7, gz + 2))
+    wx1, wx2 = x1 + 5, x1 + 22                                                        # obsidian garden (west)
+    for x in range(wx1, wx2 + 1):
+        for z in range(zb1, zb2 + 1): cv.set(x, G, z, "deepslate_tiles" if (x + z) % 3 else "polished_deepslate")
+    for _ in range(9): crystal(cv, rng.randint(wx1 + 2, wx2 - 2), rng.randint(zb1 + 2, zb2 - 2), G + 57, rng.randint(5, 10), rng, block="obsidian")
+    res.append((wx1 - 1, zb1 - 1, wx2 + 1, zb2 + 1))
+    return res
+
+FEATURES = {"garden": f_garden, "crystal": f_crystal, "forge": f_forge, "dark": f_dark}
+
+def spindle(cv):
+    x0, z0 = CU
+    for x in range(x0 - 6, x0 + 7):
+        for z in range(z0 - 6, z0 + 7):
+            d = math.hypot(x - x0, z - z0)
+            if d <= 5.3:
+                top = ceil_y(x, z)
+                for y in range(FLOOR_Y + 1, top + 1):
+                    cv.set(x, g(y), z, "sea_lantern" if (y - FLOOR_Y) % 9 == 0 and d > 3.5 else ("amethyst_block" if (int(d * 2) + y // 3) % 5 == 0 else "polished_basalt"))
+            elif d <= 7.6: cv.fill(x, g(FLOOR_Y + 1), z, x, g(FLOOR_Y + 2), z, "smooth_basalt")
+
+def erebus(cv, rng):
+    """the floor city: plaza around the Spindle, ring road r15..18, avenues, towers (tall near the centre) and houses, lava moat r42..45, a pond with a waterfall"""
+    global RECT
+    H.G = g(FLOOR_Y); fy = FLOOR_Y
+    def street(x, z):
+        r = rr(x, z)
+        ring = 15 <= r <= 18.5; ax = abs(x - CU[0]) <= 2 and r > 8; az = abs(z - CU[1]) <= 2 and r > 8
+        return ring or ax or az
+    for x in range(CU[0] - 46, CU[0] + 47):
+        for z in range(CU[1] - 46, CU[1] + 47):
+            r = rr(x, z)
+            if r > 44.5 or not in_void(x, z, 0.5): continue
+            if 42 <= r <= 45: cv.set(x, g(fy), z, "lava"); cv.set(x, g(fy - 1), z, "basalt"); continue
+            if 41 <= r < 42: cv.set(x, g(fy), z, "blackstone"); continue
+            if r < 14: cv.set(x, g(fy), z, "smooth_quartz" if int(r) % 3 else "polished_blackstone")
+            elif street(x, z): cv.set(x, g(fy), z, "gray_concrete" if (abs(r - 16.6) > 0.6 and abs(x - CU[0]) != 0 and abs(z - CU[1]) != 0) else "light_gray_concrete")
+            else: cv.set(x, g(fy), z, "polished_deepslate" if noise(x, z, 11) < 0.8 else "cobbled_deepslate")
+    spindle(cv); H.mark(CU[0] - 9, CU[1] - 9, CU[0] + 9, CU[1] + 9)
+    for k in range(3):                                                                # stairs from the Erebus platform (S4, y-52) down to the floor along the N avenue
+        for x in range(CU[0] - 2, CU[0] + 3): cv.fill(x, g(fy), CU[1] - 37 + k, x, g(fy + 3 + (2 - k) * 0 - k + 0), CU[1] - 37 + k, "stone_bricks")
+    # street lamps on the ring road and avenues
+    for k in range(16):
+        a = math.radians(k * 22.5 + 11); x, z = int(round(CU[0] + 19.5 * math.cos(a))), int(round(CU[1] + 19.5 * math.sin(a)))
+        cv.fill(x, g(fy + 1), z, x, g(fy + 5), z, "iron_bars"); cv.set(x, g(fy + 6), z, "sea_lantern")
+    RECT = lambda x, z: 19.5 <= rr(x, z) <= 40
+    t1 = lots(cv, rng, fy, (CU[0] - 42, CU[1] - 42, CU[0] + 42, CU[1] + 42), [("tower", ((10, 9), (9, 9), (10, 10), (8, 8)), ["deepslate", "blackstone", "slate", "basalt", "tuff"])], 40, 15, radial=True, avenues=True)
+    t2 = lots(cv, rng, fy, (CU[0] - 42, CU[1] - 42, CU[0] + 42, CU[1] + 42), [("house", ((9, 8), (8, 8), (7, 7)), ["stone", "brick", "cottage"])], 30, 3, radial=True, avenues=True)
+    RECT = None
+    # pond with a waterfall (south-east quadrant), mushrooms and crystals
+    px, pz = CU[0] + 24, CU[1] + 24
+    for x in range(px - 7, px + 8):
+        for z in range(pz - 6, pz + 7):
+            d = math.hypot((x - px) / 7.0, (z - pz) / 6.0)
+            if d <= 1.0 and rr(x, z) < 39 and (x, z) not in H.USED: cv.fill(x, g(fy - 2), z, x, g(fy), z, "water") if d < 0.85 else cv.set(x, g(fy), z, "polished_blackstone")
+    H.mark(px - 8, pz - 7, px + 8, pz + 7)
+    wx, wz = px - 2, pz - 2; cv.set(wx, g(ceil_y(wx, wz)), wz, "water")
+    return t1, t2
+
+
+def erebus2(cv, rng):
+    """Erebus floor city v2: plaza + Spindle, ring road, avenues, then a dense grid of strips (houses and towers, taller toward the centre) with four quarters: night market (NE), library tower (NW), forge pit (SW), lake with waterfall (SE)"""
+    fy = FLOOR_Y; G = g(fy); H.G = G
+    def street(x, z):
+        r = rr(x, z)
+        return 15 <= r <= 18.5 or (abs(x - CU[0]) <= 2 and r > 8) or (abs(z - CU[1]) <= 2 and r > 8)
+    for x in range(CU[0] - 46, CU[0] + 47):
+        for z in range(CU[1] - 46, CU[1] + 47):
+            r = rr(x, z)
+            if r > 44.5 or not in_void(x, z, 0.5): continue
+            if 42 <= r <= 45: cv.set(x, G, z, "lava"); cv.set(x, G - 1, z, "basalt"); continue
+            if 41 <= r < 42: cv.set(x, G, z, "blackstone"); continue
+            if r < 14: cv.set(x, G, z, "smooth_quartz" if int(r) % 3 else "polished_blackstone")
+            elif street(x, z): cv.set(x, G, z, "gray_concrete" if (abs(r - 16.6) > 0.6 and abs(x - CU[0]) != 0 and abs(z - CU[1]) != 0) else "light_gray_concrete")
+            else: cv.set(x, G, z, "polished_deepslate" if noise(x, z, 11) < 0.8 else "cobbled_deepslate")
+    spindle(cv)
+    for k in range(3):                                                                # stairs from the Erebus platform (S4, y-52) down to the floor along the N avenue
+        for x in range(CU[0] - 2, CU[0] + 3): cv.fill(x, G, CU[1] - 37 + k, x, G + 3 - k, CU[1] - 37 + k, "stone_bricks")
+    for k in range(16):
+        a = math.radians(k * 22.5 + 11); x, z = int(round(CU[0] + 19.5 * math.cos(a))), int(round(CU[1] + 19.5 * math.sin(a)))
+        cv.fill(x, G + 1, z, x, G + 5, z, "iron_bars"); cv.set(x, G + 6, z, "sea_lantern")
+    q = 22                                                                            # quarter centres
+    res = []
+    cx, cz = CU[0] + q, CU[1] - q                                                      # NE: night market
+    for x in range(cx - 5, cx + 6):
+        for z in range(cz - 5, cz + 6): cv.set(x, G, z, "polished_blackstone" if (x + z) % 3 else "gilded_blackstone")
+    for i, (sx, sz) in enumerate(((cx - 3, cz - 3), (cx + 3, cz - 3), (cx - 3, cz + 3), (cx + 3, cz + 3))): D.stall(cv, sx, sz, G, ["purple", "red", "magenta", "blue"][i])
+    cv.fill(cx, G + 1, cz, cx, G + 4, cz, "polished_blackstone_wall"); cv.set(cx, G + 5, cz, "sea_lantern"); res.append((cx - 6, cz - 6, cx + 6, cz + 6))
+    cx, cz = CU[0] - q, CU[1] - q                                                      # NW: the library (a tall slate tower with shelves on the ground floor)
+    bldg.tower(H.B(cv, 0, 0, 0), cx - 6, cz - 6, 12, 12, 7, "slate", "spire", G, rng)
+    for xx in range(cx - 4, cx + 5): cv.fill(xx, G + 1, cz - 4, xx, G + 3, cz - 4, "bookshelf")
+    res.append((cx - 7, cz - 7, cx + 7, cz + 7))
+    cx, cz = CU[0] - q, CU[1] + q                                                      # SW: forge pit
+    D.basin(cv, cx - 3, cz - 3, cx + 3, cz + 3, G, "polished_blackstone", liquid="lava", wall="polished_blackstone_wall")
+    for x in range(cx - 3, cx + 4): cv.set(x, G, cz, "polished_basalt")
+    for (x, z) in ((cx - 5, cz - 5), (cx + 5, cz - 5), (cx - 5, cz + 5), (cx + 5, cz + 5)): cv.fill(x, G + 1, z, x, G + 7, z, "obsidian"); cv.set(x, G + 8, z, "lantern")
+    res.append((cx - 8, cz - 8, cx + 8, cz + 8))
+    cx, cz = CU[0] + q + 2, CU[1] + q + 2                                              # SE: lake with a waterfall from the ceiling
+    D.basin(cv, cx - 5, cz - 4, cx + 5, cz + 4, G, "polished_blackstone"); D.vent_waterfall(cv, cx, cz, ceil_y(cx, cz), G)
+    for dx in range(-1, 2):
+        for dz in range(-1, 2): cv.set(cx + dx, G, cz + dz, "polished_blackstone")
+    res.append((cx - 7, cz - 6, cx + 7, cz + 6))
+    res.append((CU[0] - 9, CU[1] - 9, CU[0] + 9, CU[1] + 9))
+    th = dict(houses=["stone", "brick"], towers=["deepslate", "blackstone", "slate", "basalt", "tuff"], tower_p=0.55, hd=(7, 8), hw=(7, 8, 9), td=(8, 9, 10), tw=(8, 9, 10), crowns=["spire", "stepped", "terrace"],
+              garden=False, street="deepslate_tiles", line="polished_deepslate", lamp=lamp_wall("polished_deepslate_wall", "sea_lantern"),
+              fn=lambda x, z: max(2, min(16, int(2 + (40 - rr(x, z)) / 20.0 * 11 + rng.random() * 3))))
+    inside = lambda x, z: 20 <= rr(x, z) <= 40.2 and in_void(x, z, 1.5)
+    avenue = lambda x, z: abs(x - CU[0]) <= 3 and z < CU[1]                         # only the north avenue (the stairs from the platform) stays clear
+    th["front"] = 2; th["tw"] = (8, 9); th["td"] = (8, 9); th["hw"] = (7, 8); th["hd"] = (7, 8)
+    return D.pack_city(cv, rng, G, (CU[0] - 44, CU[1] - 44, CU[0] + 44, CU[1] + 44), inside, th, reserved=res, avenue=avenue, center=CU)
+
+def lights(cv):
+    """invisible light blocks (level 12) on a lattice through the void so the whole interior is lit"""
+    n = 0
+    for x in range(CU[0] - 44, CU[0] + 45, 8):
+        for z in range(CU[1] - 44, CU[1] + 45, 8):
+            if not in_void(x, z, 3): continue
+            for y in range(FLOOR_Y + 8, ceil_y(x, z) - 1, 9):
+                if cv.get(x, g(y), z) == "minecraft:air": cv.set(x, g(y), z, 'light_block ["block_light_level"=12]'); n += 1
+    return n
+
+SKIP_SEAL = [(-30, 43, -5, 100, 53, 5), (-23, 43, -14, 7, 53, 14), (-12, 43, 5, -4, 52, 112)]          # the existing subway (E-W tunnel, hub hall, south spur): never wall it in
+def seal(cv, rng):
+    """1-block lining around every carved air cell where the neighbour is untouched natural rock: it seals natural caves, aquifers and lava pockets out of the void/groove/chambers
+    (stone above y0, deepslate below, with ore flecks and tuff/andesite patches)."""
+    ores_hi = ["iron_ore", "coal_ore", "copper_ore", "gold_ore", "redstone_ore", "lapis_ore", "diamond_ore"]
+    ores_lo = ["deepslate_iron_ore", "deepslate_coal_ore", "deepslate_copper_ore", "deepslate_gold_ore", "deepslate_redstone_ore", "deepslate_lapis_ore", "deepslate_diamond_ore"]
+    todo = []
+    N6 = ((1, 0, 0), (-1, 0, 0), (0, 1, 0), (0, -1, 0), (0, 0, 1), (0, 0, -1))
+    for (i, j), s in cv.t.items():
+        x0, z0 = H.tile_origin(i, j)
+        for lx in range(H.P):
+            for lz in range(H.P):
+                for y in range(H.HT):
+                    if s.cells[s.idx(lx, y, lz)] != 0: continue
+                    for dx, dy, dz in N6:
+                        nx, ny, nz = lx + dx, y + dy, lz + dz
+                        if 0 <= nx < H.P and 0 <= ny < H.HT and 0 <= nz < H.P: v = s.cells[s.idx(nx, ny, nz)] < 0
+                        elif 0 <= ny < H.HT: v = cv.get(x0 + nx, ny - H.YOFF, z0 + nz) == "void"
+                        else: v = False
+                        if v: todo.append((x0 + nx, ny - H.YOFF, z0 + nz))
+    done = set(); n = 0
+    for (x, gy, z) in todo:
+        if (x, gy, z) in done: continue
+        done.add((x, gy, z)); wy = gy + 57
+        if any(a <= x <= c and b <= wy <= e and f <= z <= h for (a, b, f, c, e, h) in SKIP_SEAL): continue
+        r = rng.random()
+        if wy > 0: blk = rng.choice(ores_hi) if r < 0.02 else ("tuff" if r < 0.08 else ("andesite" if r < 0.14 else "stone"))
+        else: blk = rng.choice(ores_lo) if r < 0.02 else ("tuff" if r < 0.08 else "deepslate")
+        cv.set(x, gy, z, blk); n += 1
+    return n
+
+def build(seed=9):
+    allowed = {(i, j) for i in range(0, 4) for j in range(-2, 6)}
+    cv = H.Canvas(allowed); info = {}; rng = random.Random(seed)
+    H.USED.clear()
+    cavity(cv)
+    rails = []; groove(cv, rails)
+    info["erebus"] = erebus2(cv, rng)
+    for k in (1, 2, 3, 4): info[f"S{k}"] = chamber2(cv, k, rng)
+    info["lights"] = lights(cv)
+    info["sealed"] = seal(cv, random.Random(77))
+    return cv, info, rails
+
+def finish_save(cv, out, info):
+    cmds = []
+    H.G = 6
+    for (i, j), s2, x0, z0 in H.finish(cv, info):
+        name = f"uw_{i}_{j}".replace("-", "m")
+        s2.save(os.path.join(out, "structures", "cw", name + ".mcstructure")); cmds.append(f"structure load cw:{name} {x0} {Y0} {z0}")
+        print(f"{name}: height {s2.sy} palette {len(s2.palette)} support fixes {getattr(s2, 'support_fixes', None)}")
+    open(os.path.join(out, "place_cmds.txt"), "w").write("\n".join(cmds) + "\n")
+
+if __name__ == "__main__":
+    out = sys.argv[1]; os.makedirs(os.path.join(out, "structures", "cw"), exist_ok=True)
+    import time; t0 = time.time()
+    cv, info, rails = build(); print("built in %.1fs" % (time.time() - t0))
+    finish_save(cv, out, info)
+    if len(sys.argv) > 2 and sys.argv[2] == "preview":
+        sys.path.insert(0, os.path.join(HERE, "pylibs")); import harbor_preview as V
+        for yy in (-50, -40, 20, -4):
+            V.slice_h(cv, os.path.join(out, f"uw_slice_{yy}.png"), g(yy), (-40, -12, 86, 114), S=4)

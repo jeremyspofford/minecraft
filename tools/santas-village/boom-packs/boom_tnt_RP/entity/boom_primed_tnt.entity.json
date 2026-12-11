@@ -1,0 +1,35 @@
+{
+  "format_version": "1.10.0",
+  "minecraft:client_entity": {
+    "description": {
+      "identifier": "boom:primed_tnt",
+      "materials": {
+        "default": "entity_alphatest"
+      },
+      "textures": {
+        "k0": "textures/entity/boom_regular",
+        "k1": "textures/entity/boom_lightning",
+        "k2": "textures/entity/boom_fire",
+        "k3": "textures/entity/boom_mega",
+        "k4": "textures/entity/boom_frost",
+        "k5": "textures/entity/boom_chicken",
+        "k6": "textures/entity/boom_jump",
+        "k7": "textures/entity/boom_cluster",
+        "k8": "textures/entity/boom_confetti",
+        "k9": "textures/entity/boom_garden",
+        "k10": "textures/entity/boom_glow",
+        "k11": "textures/entity/boom_bubble",
+        "k12": "textures/entity/boom_smoke",
+        "k13": "textures/entity/boom_frog",
+        "k14": "textures/entity/boom_healing",
+        "k15": "textures/entity/boom_speed"
+      },
+      "geometry": {
+        "default": "geometry.boom_primed"
+      },
+      "render_controllers": [
+        "controller.render.boom_primed"
+      ]
+    }
+  }
+}

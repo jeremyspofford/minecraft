@@ -1,0 +1,29 @@
+{
+  "format_version": 2,
+  "header": {
+    "name": "Santa's Village Characters",
+    "description": "Santa, Mrs. Claus, elves and reindeer",
+    "uuid": "af1b505a-066e-4ad7-a98c-0c29b513296f",
+    "version": [
+      1,
+      0,
+      0
+    ],
+    "min_engine_version": [
+      1,
+      26,
+      0
+    ]
+  },
+  "modules": [
+    {
+      "type": "resources",
+      "uuid": "0af1ccba-3517-42e6-a45a-8308f3aca694",
+      "version": [
+        1,
+        0,
+        0
+      ]
+    }
+  ]
+}

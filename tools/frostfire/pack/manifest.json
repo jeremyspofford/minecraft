@@ -1,0 +1,46 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Frostfire Island",
+  "description": "Obstacle course: structures and game logic. No network access.",
+  "uuid": "5e5c8d1f-69cf-4cc7-819b-735ce8578a2e",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "36de3411-a827-445c-bd59-e6d13280a65b",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "010b6fdc-19ef-46f3-abab-f1707da16767",
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "entry": "scripts/main.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.10.0"
+  }
+ ]
+}
