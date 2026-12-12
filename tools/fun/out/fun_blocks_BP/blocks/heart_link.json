@@ -1,0 +1,55 @@
+{
+ "format_version": "1.26.0",
+ "minecraft:block": {
+  "description": {
+   "identifier": "fun:heart_link",
+   "menu_category": {
+    "category": "items"
+   },
+   "states": {
+    "fun:on": [
+     false,
+     true
+    ]
+   }
+  },
+  "components": {
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0.8
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:map_color": "#d22b3a",
+   "fun:heart_link": {},
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:tick": {
+    "interval_range": [
+     40,
+     40
+    ],
+    "looping": true
+   },
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "fun_heart_off",
+     "render_method": "opaque"
+    }
+   }
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('fun:on')",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "fun_heart_on",
+       "render_method": "opaque"
+      }
+     },
+     "minecraft:light_emission": 10
+    }
+   }
+  ]
+ }
+}

@@ -1,0 +1,51 @@
+{
+ "format_version": "1.26.0",
+ "minecraft:block": {
+  "description": {
+   "identifier": "fun:command_block",
+   "menu_category": {
+    "category": "items"
+   },
+   "states": {
+    "fun:on": [
+     false,
+     true
+    ]
+   }
+  },
+  "components": {
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0.8
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:map_color": "#c77a3f",
+   "fun:command_block": {},
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "fun_command_side",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:redstone_consumer": {
+    "min_power": 1
+   }
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('fun:on')",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "fun_command_on",
+       "render_method": "opaque"
+      }
+     },
+     "minecraft:light_emission": 8
+    }
+   }
+  ]
+ }
+}

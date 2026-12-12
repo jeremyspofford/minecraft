@@ -1,0 +1,115 @@
+{
+ "format_version": "1.26.0",
+ "minecraft:block": {
+  "description": {
+   "identifier": "fun:speaker",
+   "menu_category": {
+    "category": "items"
+   },
+   "traits": {
+    "minecraft:placement_direction": {
+     "enabled_states": [
+      "minecraft:cardinal_direction"
+     ],
+     "y_rotation_offset": 180
+    }
+   },
+   "states": {
+    "fun:on": [
+     false,
+     true
+    ]
+   }
+  },
+  "components": {
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 0.8
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 6
+   },
+   "minecraft:map_color": "#2b2b30",
+   "fun:speaker": {},
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "fun_speaker_side",
+     "render_method": "opaque"
+    },
+    "north": {
+     "texture": "fun_speaker_front",
+     "render_method": "opaque"
+    }
+   },
+   "minecraft:redstone_consumer": {
+    "min_power": 1
+   }
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'north'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       0,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'west'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       90,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'south'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       180,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('minecraft:cardinal_direction') == 'east'",
+    "components": {
+     "minecraft:transformation": {
+      "rotation": [
+       0,
+       270,
+       0
+      ]
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('fun:on')",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "fun_speaker_side",
+       "render_method": "opaque"
+      },
+      "north": {
+       "texture": "fun_speaker_on",
+       "render_method": "opaque"
+      }
+     },
+     "minecraft:light_emission": 6
+    }
+   }
+  ]
+ }
+}

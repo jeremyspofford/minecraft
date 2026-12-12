@@ -1,0 +1,33 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:recipe_shapeless": {
+  "description": {
+   "identifier": "fun:tnt_cannon_recipe"
+  },
+  "tags": [
+   "crafting_table"
+  ],
+  "ingredients": [
+   {
+    "item": "minecraft:iron_ingot",
+    "count": 2
+   },
+   {
+    "item": "minecraft:dispenser",
+    "count": 1
+   },
+   {
+    "item": "minecraft:tnt",
+    "count": 1
+   }
+  ],
+  "unlock": [
+   {
+    "item": "minecraft:iron_ingot"
+   }
+  ],
+  "result": {
+   "item": "fun:tnt_cannon"
+  }
+ }
+}

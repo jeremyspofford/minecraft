@@ -4,7 +4,7 @@ and the runtime data module scripts/trains_data.js.   usage: PYTHONPATH=pylibs p
 Car model: 10 blocks long, 3 wide, 3.2 high, symmetric (cab ends on both sides), local origin = centre of the car on the rail top, model front = -z."""
 import json, os, sys
 from PIL import Image
-RPVER = [1, 0, 6]                                        # bump when the look changes: clients cache packs by uuid+version
+RPVER = [1, 0, 7]                                        # bump when the look changes: clients cache packs by uuid+version
 HERE = os.path.dirname(os.path.abspath(__file__)); RP = HERE + "/cw_trains_RP"
 SW = {"white": (236, 236, 238), "blue": (30, 78, 168), "dark": (52, 52, 58), "glass": (38, 58, 88), "light": (172, 172, 178), "yellow": (255, 232, 120), "red": (205, 30, 30), "black": (22, 22, 24), "sky": (110, 165, 228), "silver": (205, 208, 214), "gold": (225, 180, 40)}
 ORDER = list(SW)

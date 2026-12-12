@@ -117,3 +117,12 @@ Lessons: lava next to oak fences burns them (fire destroys the fence even in a s
 
 ### Server version update (2026-12-09)
 - `bds_update.sh <base-dir> <control-script> <zip>`: in-place update of one Bedrock server (both were moved 1.26.63.1 -> 1.26.70.3 this way). Needed whenever the iPad client updates itself: it then refuses to join with "the host is using an older version of Minecraft". Usage, source of the zip and the pinned version check are in the script header.
+
+
+### Castle, Fun Blocks, deck chairs (2026-12-12)
+- `castle/castle_build.py` (pieces, layout.json, walk check, previews; `section <u>` prints a vertical cut), `castle/castle_signs.txt`, `castle/hmap_castle.txt` (site survey; cells near (-236,-348) contain a lab test platform and are filtered out).
+- `castle/repair_piece.py`: builds a piece with only the MISSING blocks of a damaged building, from its original piece (reader: `castle/lost.py`). Results in `castle/repairs/`; the castle pack ships them.
+- `fun/fun_build.py` + `fun/fun.js` -> `fun/out/` (Fun Blocks packs). `fun/install_live.sh <metro|kid> <pack-dir>...`: several packs in one restart, refuses while somebody is online, rolls back on failure. Folder names matter: copy the add-on to a folder called `claude_chat_BP` first.
+- `deck_chair_pack.py`: model and entity of the ship's deck chair (`cw:deck_chair`, moved by `ship.js`).
+- Facts: player `teleport` with `keepVelocity: true` silently does nothing; simulated players do not load chunks; `dragon_fireball` and the other fireballs cannot be spawned by scripts; `redstone_consumer` needs block format 1.26.0; with `tick-distance=4` cars asked for at 110 blocks never spawn.
+- Frostfire's own blast protection covers its island: do not test explosions near (-170, 300).

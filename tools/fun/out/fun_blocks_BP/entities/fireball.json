@@ -1,0 +1,48 @@
+{
+ "format_version": "1.21.0",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "fun:fireball",
+   "is_spawnable": false,
+   "is_summonable": true
+  },
+  "components": {
+   "minecraft:type_family": {
+    "family": [
+     "fun_fireball",
+     "inanimate"
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.4,
+    "height": 0.4
+   },
+   "minecraft:physics": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:projectile": {
+    "on_hit": {
+     "remove_on_hit": {}
+    },
+    "power": 1.6,
+    "gravity": 0.02,
+    "inertia": 1,
+    "liquid_inertia": 0.8,
+    "anchor": 1,
+    "offset": [
+     0,
+     0,
+     0
+    ],
+    "uncertainty_base": 0,
+    "uncertainty_multiplier": 0,
+    "catch_fire": false
+   },
+   "minecraft:despawn": {
+    "despawn_from_distance": {}
+   }
+  }
+ }
+}

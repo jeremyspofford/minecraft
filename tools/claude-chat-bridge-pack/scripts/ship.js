@@ -113,6 +113,62 @@ function* cleanJob() {                                           // the previous
   console.warn(TAG + " legacy ticking areas removed: " + n);
 }
 
+// ---------------------------------------------------------------------------------- deck chairs
+// The hull jumps a whole block at a time, and teleporting a walking player with it fights the client's own movement (worst on an iPad).  So everybody standing aboard while the ship sails is given a deck chair
+// (entity cw:deck_chair) that glides at the ship's average speed, like the train cars do.  Sneak / dismount = get up and walk (then the old block-by-block teleport carries you); tap the chair to sit down again.
+const CHAIR = "cw:deck_chair", chairs = new Map();              // player id -> { e, rx, ry, rz, yaw, t }   (rx/rz/yaw = place on the ship, turned back to orientation 0)
+let lastShift = 0, chairErr = 0;
+const turn = (x, z, o) => { for (let k = ((o % 4) + 4) % 4; k > 0; k--) { const nx = -z; z = x; x = nx; } return [x, z]; };   // k quarter turns clockwise: (x, z) -> (-z, x)
+const chairOf = (p) => { try { const e = p.getComponent("riding")?.entityRidingOn; return e && e.typeId === CHAIR ? e : null; } catch (x) { return null; } };
+const onDeck = (p) => { try { return !p.isFlying && !!p.dimension.getBlockFromRay({ x: p.location.x, y: p.location.y + 0.2, z: p.location.z }, { x: 0, y: -1, z: 0 }, { maxDistance: 1.5 }); } catch (e) { return false; } };
+function glide() {                                             // how far (blocks) the chairs are ahead of the hull on its way to the next shift
+  if (!S || S.mode !== "sail" || !S.plan) return [0, 0];
+  const op = S.plan[S.opi]; if (!op || op.op !== "move") return [0, 0];
+  const f = Math.max(0, Math.min(1, (system.currentTick - lastShift) / stepTicks)), d = DIRS[op.dir]; return [d[0] * f, d[1] * f];
+}
+function chairPose(c) { const [x, z] = turn(c.rx, c.rz, S.o), g = glide(); let yaw = c.yaw + 90 * S.o; yaw = ((yaw + 180) % 360 + 360) % 360 - 180; return { l: { x: S.x + 0.5 + x + g[0], y: c.ry, z: S.z + 0.5 + z + g[1] }, yaw }; }
+function seat(p) {
+  if (chairs.has(p.id) || !onDeck(p)) return false;
+  try {
+    if (p.getComponent("riding")?.entityRidingOn) return false;
+    const l = p.location, g = glide(), [rx, rz] = turn(l.x - g[0] - (S.x + 0.5), l.z - g[1] - (S.z + 0.5), -S.o);
+    const c = { e: null, rx, ry: l.y, rz, yaw: p.getRotation().y - 90 * S.o, t: system.currentTick, up: false }, q = chairPose(c);
+    c.e = dim().spawnEntity(CHAIR, q.l); c.e.teleport(q.l, { rotation: { x: 0, y: q.yaw } });
+    chairs.set(p.id, c);
+    if (!c.e.getComponent("rideable")?.addRider(p)) c.up = true;
+    p.sendMessage("§b[Cruise]§r Enjoy the view from your deck chair. Sneak (or the dismount button) to get up and walk around, tap the chair to sit down again.");
+    return true;
+  } catch (e) { if (chairErr++ < 5) console.warn(TAG + " chair: " + e); return false; }
+}
+function dropChair(id) {                                       // take a chair away; whoever sits in it is left standing at that spot
+  const c = chairs.get(id); if (!c) return; chairs.delete(id);
+  try {
+    const sitting = c.e.isValid ? c.e.getComponent("rideable").getRiders().filter((r) => r.typeId === "minecraft:player") : [], q = S ? chairPose(c) : null;
+    if (c.e.isValid) c.e.remove();
+    if (q) for (const p of sitting) system.run(() => { try { p.teleport({ x: q.l.x, y: q.l.y + 0.1, z: q.l.z }, { keepVelocity: false }); } catch (e) {} });
+  } catch (e) { if (chairErr++ < 5) console.warn(TAG + " chair: " + e); }
+}
+function moveChairs() {
+  if (!chairs.size) return;
+  if (!S || S.mode !== "sail") { for (const id of [...chairs.keys()]) dropChair(id); return; }
+  for (const [id, c] of chairs) {
+    try {
+      if (!c.e.isValid) { chairs.delete(id); continue; }
+      const q = chairPose(c); c.e.teleport(q.l, { rotation: { x: 0, y: q.yaw }, keepVelocity: false });
+      const sitting = c.e.getComponent("rideable").getRiders().length > 0;
+      if (!sitting && c.sit) {                                   // just got up: the game leaves a dismounting player at seat height, a little INSIDE the deck, and they would sink through the ship -> back on their feet
+        const p = world.getAllPlayers().find((x) => x.id === id);
+        if (p) { const up = () => { try { const [x, z] = turn(c.rx, c.rz, S.o); if (!chairOf(p)) p.teleport({ x: S.x + 0.5 + x, y: c.ry + 0.1, z: S.z + 0.5 + z }, { keepVelocity: false }); } catch (e) {} }; up(); system.runTimeout(up, 2); }
+      }
+      c.sit = sitting;
+    } catch (e) { if (chairErr++ < 5) console.warn(TAG + " chair: " + e); }
+  }
+}
+function seatEverybody() { if (S && S.mode === "sail") for (const p of aboard(S.x, S.z, S.o)) seat(p); }
+function sweepChairs() { try { const keep = new Set([...chairs.values()].map((c) => { try { return c.e.id; } catch (e) { return ""; } })); for (const e of dim().getEntities({ type: CHAIR })) if (!keep.has(e.id)) e.remove(); } catch (e) {} }
+system.runInterval(sweepChairs, 200);
+try { world.beforeEvents.playerLeave.subscribe((ev) => { const id = ev.player.id; system.run(() => dropChair(id)); }); } catch (e) { console.warn(TAG + " chair leave hook failed: " + e); }
+
 // ---------------------------------------------------------------------------------- moves
 let nShift = 0, msShift = 0;
 function shift(dir, pl) {                                        // one block in a world direction (ship keeps its orientation).  -> "ok" | "wait" (chunks not loaded) | "fail"
@@ -121,8 +177,9 @@ function shift(dir, pl) {                                        // one block in
   const t0 = Date.now(); const ok = loadParts(`ship_d_${S.o}_${dir}`, S.x, S.z);
   msShift += Date.now() - t0; if (++nShift % 100 === 0) { console.warn(TAG + " avg load time per shift: " + (msShift / 100).toFixed(1) + " ms over 100 shifts"); msShift = 0; }
   if (!ok) return "fail";
-  S.x += dx; S.z += dz;
-  for (const p of pl) { try { const l = p.location; p.teleport({ x: l.x + dx, y: l.y, z: l.z + dz }, { keepVelocity: true }); } catch (e) {} }
+  S.x += dx; S.z += dz; lastShift = system.currentTick;
+  // (keepVelocity must be false: with true the teleport silently does nothing for a player in 1.26.70, the ship sailed away under its passengers)
+  for (const p of pl) { try { const l = p.location; p.teleport({ x: l.x + dx, y: l.y, z: l.z + dz }, { keepVelocity: false }); } catch (e) {} }
   return "ok";
 }
 function rotate(d, pl) {                                         // +1 clockwise (E->S), -1 counter-clockwise.  -> "ok" | "wait" | "fail"
@@ -176,11 +233,13 @@ function depart() {
   if (!dest) { dirn = -dirn; dest = nextPort(S.port, dirn); }                // end of the line: turn round
   const ops = legFor(S.port, dest); if (!ops) { console.warn(TAG + " no leg " + S.port + "->" + dest); S.mode = "idle"; save(); return; }
   S.mode = "sail"; S.plan = ops; S.opi = 0; S.left = ops.length ? (ops[0].n || 1) : 0; S.dest = dest; S.dirn = dirn; save();
-  armed = false; goOnce = false; waitSteps = 0; holds = 0;
+  armed = false; goOnce = false; waitSteps = 0; holds = 0; lastShift = system.currentTick;
   console.warn(TAG + " departing " + S.port + " -> " + dest + " at " + S.x + "," + S.z + " (" + ops.length + " ops, " + remainingSteps() + " steps)");
   const pl = aboard(S.x, S.z, S.o);
   say(`§b[Cruise]§r The §lMS Atlantis Star§r is leaving ${PORT_NAME[S.port]} for ${PORT_NAME[dest]} (about ${fmt(etaTo(dest) ?? 0)}).`, [S.x, S.z], [BERTH[dest][0], BERTH[dest][1]]);
   bar(pl, "§bAll aboard! Sailing to §a" + PORT_NAME[dest]);
+  try { dim().playSound("horn.call.1", { x: S.x, y: YW + 30, z: S.z }, { volume: 8, pitch: 0.6 }); } catch (e) {}
+  seatEverybody();
 }
 function arrive() {
   S.port = S.dest; S.mode = "dock"; S.until = world.getAbsoluteTime() + 20 * DWELL_S; S.plan = null; save();
@@ -212,9 +271,9 @@ function stepOnce() {
   if (S.mode !== "sail") return;
   ticking(S.x, S.z);
   if (S.opi >= S.plan.length) { arrive(); return; }
-  const op = S.plan[S.opi], pl = aboard(S.x, S.z, S.o);
+  const op = S.plan[S.opi], pl = aboard(S.x, S.z, S.o).filter((p) => !chairOf(p));
   let r;
-  if (op.op === "rot") { r = rotate(op.d, pl); if (r === "ok") { S.opi++; S.left = S.opi < S.plan.length ? (S.plan[S.opi].n || 1) : 0; save(); } }
+  if (op.op === "rot") { r = rotate(op.d, pl); if (r === "ok") { lastShift = system.currentTick; S.opi++; S.left = S.opi < S.plan.length ? (S.plan[S.opi].n || 1) : 0; save(); } }
   else {
     r = shift(op.dir, pl);
     if (r === "ok") { S.left--; if (S.left <= 0) { S.opi++; S.left = S.opi < S.plan.length ? (S.plan[S.opi].n || 1) : 0; } save(); }
@@ -254,7 +313,7 @@ function tick() {
     stepOnce();
   } catch (e) { if (errs++ < 8) console.warn(TAG + " tick error " + e); } finally { busy = false; }
 }
-system.runInterval(tick, 1);
+system.runInterval(() => { tick(); moveChairs(); }, 1);
 
 // ---------------------------------------------------------------------------------- action bar, berth boards, riders that log out aboard
 const lastRel = new Map(), boardCache = {};
@@ -339,6 +398,7 @@ function hud() {
       }
     } catch (e) { if (errs++ < 8) console.warn(TAG + " hud error " + e); }
   }
+  seatEverybody();                                              // somebody who landed on deck, or rejoined, while the ship is sailing
   updateBoards(left);
 }
 system.runInterval(hud, 20);
@@ -347,7 +407,7 @@ system.runInterval(hud, 20);
 system.afterEvents.scriptEventReceive.subscribe((ev) => {
   if (ev.id !== "claude:ship") return;
   const a = String(ev.message || "").trim().split(/\s+/);
-  if (a[0] === "place") { busy = true; try { console.warn(TAG + " place " + a[1] + ": " + place(a[1])); } finally { busy = false; } }
+  if (a[0] === "place") { for (const id of [...chairs.keys()]) dropChair(id); busy = true; try { console.warn(TAG + " place " + a[1] + ": " + place(a[1])); } finally { busy = false; } }
   else if (a[0] === "go") { if (S && S.mode === "dock") { S.until = 0; goOnce = true; console.warn(TAG + " departing now (this once)"); } }
   else if (a[0] === "stop") { paused = true; console.warn(TAG + " docked ships stay (paused)"); } else if (a[0] === "resume") { paused = false; FORCE = false; goOnce = false; console.warn(TAG + " resumed"); }
   else if (a[0] === "force") { FORCE = a[1] !== "off"; console.warn(TAG + " force " + FORCE); }
@@ -357,7 +417,7 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
   else if (a[0] === "boards") { if (!S) console.warn(TAG + " no ship"); else for (const port of PORTS) { let r; try { r = writeBoard(port, boardLines(port, Math.max(0, Math.ceil((S.until - world.getAbsoluteTime()) / 20))), true); } catch (e) { r = "error " + e; } console.warn(TAG + " board " + port + " (" + BOARDS[port].x + "," + BOARDS[port].y + "," + BOARDS[port].z + "): " + r); } }
   else if (a[0] === "cleanareas") system.runJob(cleanJob());
   else if (a[0] === "eta") { console.warn(TAG + " eta (s): " + PORTS.map((p) => p + "=" + (S ? (etaTo(p) ?? "?") : "?")).join(" ")); }
-  else console.warn(TAG + " " + (S ? `ship at ${S.x},${S.z} o=${S.o} mode=${S.mode} port=${S.port} dest=${S.dest} opi=${S.opi}/${S.plan ? S.plan.length : 0} left=${S.left} until=${S.until} now=${world.getAbsoluteTime()} step=${stepTicks}t armed=${armed} verified=${verified} area=${cur ? cur.name : "-"} paused=${paused} force=${FORCE} fake=${fake ? fake.join(",") : "-"} waits=${waitSteps}` : "no ship placed yet") + " aboard=" + (S ? aboard(S.x, S.z, S.o).length : 0));
+  else console.warn(TAG + " " + (S ? `ship at ${S.x},${S.z} o=${S.o} mode=${S.mode} port=${S.port} dest=${S.dest} opi=${S.opi}/${S.plan ? S.plan.length : 0} left=${S.left} until=${S.until} now=${world.getAbsoluteTime()} step=${stepTicks}t armed=${armed} verified=${verified} area=${cur ? cur.name : "-"} paused=${paused} force=${FORCE} fake=${fake ? fake.join(",") : "-"} waits=${waitSteps}` : "no ship placed yet") + " aboard=" + (S ? aboard(S.x, S.z, S.o).length : 0) + " chairs=" + chairs.size);
 });
 // one-time cleanup of the command ticking areas the previous version left behind (flag kept in the world)
 system.runTimeout(() => { try { if (!world.getDynamicProperty("cw_ship_legacy_areas")) { world.setDynamicProperty("cw_ship_legacy_areas", true); system.runJob(cleanJob()); } } catch (e) {} }, 200);

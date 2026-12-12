@@ -147,7 +147,7 @@ function spawnCars(sv, st) {
       e.addTag("cw_train"); e.addTag("cw_svc_" + sv.idx); cars.push(e);
       if (sv.entity === "cw:train_car") setTilt(e, c.pitch);
     }
-  } catch (e) { for (const c of cars) { try { c.remove(); } catch (x) {} } return null; }
+  } catch (e) { sv.lastErr = "car " + cars.length + ": " + e; for (const c of cars) { try { c.remove(); } catch (x) {} } return null; }
   return cars;
 }
 function despawn(sv) {
@@ -254,12 +254,27 @@ function autoBoard(t) {                                       // a train standin
     }
   }
 }
+const HINT = SV.map(() => new Map());
+function untilAt(sv, name, t) { for (let u = 0; u <= sv.period; u += 1) if (stateAt(sv, t + u).at === name) return u; return null; }
+function platformHint(p, t) {                                 // waiting near an empty platform: say which train comes and when (one train per line, so a platform is empty most of the time)
+  const l = p.location; let best = null;
+  if (p.dimension.id !== "minecraft:overworld") return;
+  for (const sv of SV) {
+    if (sv.man) continue;
+    for (const st of sv.stops) { const q = posAt(sv, st.s), d = Math.hypot(q[0] - l.x, q[2] - l.z); if (d < 16 && Math.abs(q[1] - l.y) < 6 && (!best || d < best.d - 4)) best = { sv, st, d }; }
+  }
+  if (!best) return;
+  const { sv, st } = best, now = stateAt(sv, t);
+  if (now.at === st.name) { p.onScreenDisplay.setActionBar("§e" + sv.s.name + "§r to §a" + now.next + "§r is here: walk in or tap a car, leaves in " + Math.ceil(now.left) + " s"); return; }
+  const m = HINT[sv.idx]; let eta = m.get(st.name); if (!eta || eta < t) { const u = untilAt(sv, st.name, t); if (u === null) return; eta = t + u; m.set(st.name, eta); }
+  const w = Math.max(1, Math.ceil(eta - t)); p.onScreenDisplay.setActionBar("§e" + sv.s.name + "§r: next train at §a" + st.name + "§r in " + (w < 100 ? w + " s" : Math.round(w / 60) + " min"));
+}
 function hud() {
   const t = system.currentTick / 20, now = system.currentTick;
   for (const p of world.getAllPlayers()) {
     try {
       const ent = ridingCar(p);
-      if (!ent) { const r = RIDE.get(p.id); if (r) { RIDE.delete(p.id); NOBOARD.set(p.id, now + 300); onDismount(p, r); } continue; }
+      if (!ent) { const r = RIDE.get(p.id); if (r) { RIDE.delete(p.id); NOBOARD.set(p.id, now + 300); onDismount(p, r); } platformHint(p, t); continue; }
       const tag = ent.getTags().find((x) => x.startsWith("cw_svc_")); if (!tag) continue;
       const sv = SV[Number(tag.slice(7))]; if (!sv) continue;
       RIDE.set(p.id, { sv: sv.idx, t: now });
@@ -367,7 +382,7 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
   if (ev.id !== "claude:train") return;
   const a = String(ev.message || "").trim().split(/\s+/), t = system.currentTick / 20;
   if (a[0] === "status") {
-    for (const sv of SV) { const st = stateAt(sv, t), m = posAt(sv, st.s); console.warn(TAG + " " + sv.s.name + " " + (st.at ? "at " + st.at : "moving to " + st.next) + " s=" + st.s.toFixed(1) + "/" + sv.cum[sv.cum.length - 1].toFixed(0) + " pos=(" + m[0].toFixed(0) + "," + m[1].toFixed(0) + "," + m[2].toFixed(0) + ") cars=" + (sv.cars ? "spawned" : "-") + " riders=" + ridersOf(sv) + " spawns=" + sv.spawns + " spawnFails=" + sv.spawnFails + " period=" + sv.period.toFixed(0) + " stops=" + sv.n); }
+    for (const sv of SV) { const st = stateAt(sv, t), m = posAt(sv, st.s); console.warn(TAG + " " + sv.s.name + " " + (st.at ? "at " + st.at : "moving to " + st.next) + " s=" + st.s.toFixed(1) + "/" + sv.cum[sv.cum.length - 1].toFixed(0) + " pos=(" + m[0].toFixed(0) + "," + m[1].toFixed(0) + "," + m[2].toFixed(0) + ") cars=" + (sv.cars ? "spawned" : "-") + " riders=" + ridersOf(sv) + " spawns=" + sv.spawns + " spawnFails=" + sv.spawnFails + (sv.lastErr ? " (last: " + sv.lastErr + ")" : "") + " period=" + sv.period.toFixed(0) + " stops=" + sv.n); }
   } else if (a[0] === "diag") {
     let cars = 0, lifts = 0; try { cars = dim().getEntities({ type: "cw:train_car" }).length; lifts = dim().getEntities({ type: "cw:lift_cab" }).length; } catch (e) {}
     console.warn(TAG + " diag: autoboard=" + AUTOBOARD + " loaded cw:train_car=" + cars + " cw:lift_cab=" + lifts + " services with cars=" + SV.filter((q) => q.cars).length + " tickErr=" + tickErr + " hudErr=" + hudErr + " tilt=" + tiltSets + "/" + tiltErrs + " riding=" + RIDE.size + " noBoard=" + NOBOARD.size + " players=" + world.getAllPlayers().length + " tick=" + system.currentTick);

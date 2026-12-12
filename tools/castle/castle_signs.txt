@@ -1,0 +1,5 @@
+Castle gate|-235|69|-297|S|darkoak|CASTLE STORMHOLD|Cross the moat|-240, 69, -300|Weapons on walls
+Castle road|-215|67|-128|S|darkoak|CASTLE ROAD|Castle Stormhold|walk north|5 minutes
+Wall weapons|-215|69|-319|N|darkoak|WALL WEAPONS|Stairs in tower|Tap to fire|Aim by looking
+Keep door|-235|69|-339|S|darkoak|THE KEEP|Throne room|Stairs at back|Roof has cannons
+Dungeon|-226|69|-345|W|darkoak|DUNGEON|Stairs go down|Find the secret|tunnel!

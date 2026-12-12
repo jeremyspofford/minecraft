@@ -1,0 +1,10 @@
+tile.fun:toilet.name=Toilet
+tile.fun:speaker.name=Speaker
+tile.fun:command_block.name=Easy Command Block
+tile.fun:heart_link.name=Heart Link
+tile.fun:tnt_cannon.name=TNT Cannon
+tile.fun:arrow_launcher.name=Arrow Launcher
+tile.fun:dragon_cannon.name=Dragon Fire Cannon
+tile.fun:snow_cannon.name=Snowball Cannon
+tile.fun:wind_cannon.name=Wind Cannon
+fun:fun_blocks=Fun Blocks

@@ -1,0 +1,20 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "fun:fireball",
+   "materials": {
+    "default": "entity"
+   },
+   "textures": {
+    "default": "textures/blocks/fun_fireball"
+   },
+   "geometry": {
+    "default": "geometry.fun_fireball"
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

@@ -1,0 +1,77 @@
+{
+ "resource_pack_name": "fun",
+ "texture_name": "atlas.terrain",
+ "padding": 8,
+ "num_mip_levels": 4,
+ "texture_data": {
+  "fun_porcelain": {
+   "textures": "textures/blocks/fun_porcelain"
+  },
+  "fun_chrome": {
+   "textures": "textures/blocks/fun_chrome"
+  },
+  "fun_seat": {
+   "textures": "textures/blocks/fun_seat"
+  },
+  "fun_water": {
+   "textures": "textures/blocks/fun_water"
+  },
+  "fun_speaker_side": {
+   "textures": "textures/blocks/fun_speaker_side"
+  },
+  "fun_speaker_front": {
+   "textures": "textures/blocks/fun_speaker_front"
+  },
+  "fun_speaker_on": {
+   "textures": "textures/blocks/fun_speaker_on"
+  },
+  "fun_command_side": {
+   "textures": "textures/blocks/fun_command_side"
+  },
+  "fun_command_on": {
+   "textures": "textures/blocks/fun_command_on"
+  },
+  "fun_heart_off": {
+   "textures": "textures/blocks/fun_heart_off"
+  },
+  "fun_heart_on": {
+   "textures": "textures/blocks/fun_heart_on"
+  },
+  "fun_wood": {
+   "textures": "textures/blocks/fun_wood"
+  },
+  "fun_fireball": {
+   "textures": "textures/blocks/fun_fireball"
+  },
+  "fun_tnt_cannon": {
+   "textures": "textures/blocks/fun_tnt_cannon"
+  },
+  "fun_tnt_cannon_trim": {
+   "textures": "textures/blocks/fun_tnt_cannon_trim"
+  },
+  "fun_arrow_launcher": {
+   "textures": "textures/blocks/fun_arrow_launcher"
+  },
+  "fun_arrow_launcher_trim": {
+   "textures": "textures/blocks/fun_arrow_launcher_trim"
+  },
+  "fun_dragon_cannon": {
+   "textures": "textures/blocks/fun_dragon_cannon"
+  },
+  "fun_dragon_cannon_trim": {
+   "textures": "textures/blocks/fun_dragon_cannon_trim"
+  },
+  "fun_snow_cannon": {
+   "textures": "textures/blocks/fun_snow_cannon"
+  },
+  "fun_snow_cannon_trim": {
+   "textures": "textures/blocks/fun_snow_cannon_trim"
+  },
+  "fun_wind_cannon": {
+   "textures": "textures/blocks/fun_wind_cannon"
+  },
+  "fun_wind_cannon_trim": {
+   "textures": "textures/blocks/fun_wind_cannon_trim"
+  }
+ }
+}

@@ -52,6 +52,7 @@ Sources: `tools/world_plan.py` (settlement centres), the sign lists in `tools/*s
 | Sphinx + Avenue | Sunscar | `/tp @s 358 64 458` |
 | Sunscar Oasis | Sunscar | `/tp @s 394 64 512` |
 
+| Castle Stormhold (moat, wall weapons, keep, dungeon, secret tunnel) | meadow north of Highmoor, x -300..-181 z -408..-289; road south to Highmoor | bridge `/tp @s -240 69 -298` |
 | Santa's Village | Snowy island off the southwest shore, with the giant elf, workshops, Claus House and Reindeer Meadow | Village `/tp @s -336 64 305`, Claus House porch `/tp @s -387 70 293` |
 | Northern Lights Bridge | Walk from the Fernhollow side of the mainland to Santa's Village | Mainland approach `/tp @s -283 64 217` |
 | Frostfire Island | Obstacle course on a half-glacier, half-volcano island in the sea between Santa's Village and the cruise wharf (x -250..-166, z 262..436); two racing lanes, three difficulties, nine rooms (ice row north to south, boat track on the south plateau, lava row back north, geyser canyon and a trail round the cone to the terrace); see FROSTFIRE_PLAN.md | Lobby `/tp @s -221 64 290`, bridge from the mainland at -212 64 262 |

@@ -1,0 +1,8 @@
+structure load cw:castle_0_0 -300 57 -408
+structure load cw:castle_0_1 -300 57 -348
+structure load cw:castle_0_2 -300 63 -288
+structure load cw:castle_1_0 -240 54 -408
+structure load cw:castle_1_1 -240 56 -348
+structure load cw:castle_1_2 -240 63 -288
+structure load cw:castle_1_3 -240 62 -228
+structure load cw:castle_1_4 -240 64 -168

@@ -1,0 +1,58 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Fun Blocks",
+  "description": "Flushing toilet, speaker, easy command block and shared hearts.",
+  "uuid": "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f001",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f002",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f003",
+   "version": [
+    1,
+    0,
+    0
+   ],
+   "entry": "scripts/fun.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.10.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.2.0"
+  },
+  {
+   "uuid": "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f011",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

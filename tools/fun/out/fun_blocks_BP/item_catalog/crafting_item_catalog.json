@@ -1,0 +1,29 @@
+{
+ "format_version": "1.21.60",
+ "minecraft:crafting_items_catalog": {
+  "categories": [
+   {
+    "category_name": "items",
+    "groups": [
+     {
+      "group_identifier": {
+       "icon": "fun:toilet",
+       "name": "fun:fun_blocks"
+      },
+      "items": [
+       "fun:toilet",
+       "fun:speaker",
+       "fun:command_block",
+       "fun:heart_link",
+       "fun:tnt_cannon",
+       "fun:arrow_launcher",
+       "fun:dragon_cannon",
+       "fun:snow_cannon",
+       "fun:wind_cannon"
+      ]
+     }
+    ]
+   }
+  ]
+ }
+}

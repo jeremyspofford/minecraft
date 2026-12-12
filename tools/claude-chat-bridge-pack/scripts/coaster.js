@@ -9,9 +9,9 @@ import { system, world } from "@minecraft/server";
 import { COASTER } from "./coaster_data.js";
 const TAG = "[CLAUDE-COASTER]";
 const C = COASTER, N = C.n, STEP = C.step, L = N * STEP, RIDE = C.t[N];
-const NCARS = C.ncars, SPACING = C.spacing, DWELL = 30, CYCLE = DWELL + RIDE + 1, NEAR = 110;
+const NCARS = C.ncars, SPACING = C.spacing, DWELL = 30, CYCLE = DWELL + RIDE + 1, NEAR = 80;
 const CENTER = { x: -62, z: 148 };
-let cars = null, force = false, enabled = true, errs = 0, testState = null, pitchSign = 1, rollSign = 1;
+let lastErr = "", nextTry = 0, cars = null, force = false, enabled = true, errs = 0, testState = null, pitchSign = 1, rollSign = 1;
 try { const sv = world.getDynamicProperty("cw_coaster_sign"); if (typeof sv === "string") { const a = sv.split(",").map(Number); if (a[0] === 1 || a[0] === -1) pitchSign = a[0]; if (a[1] === 1 || a[1] === -1) rollSign = a[1]; } } catch (e) {}
 const seated = new Map();                                      // player id -> last tick seen riding a coaster car
 const lastProp = new WeakMap();
@@ -50,10 +50,12 @@ function applyPose(e, q) {
   if (Math.abs(pv - lp.p) >= 0.1) { e.setProperty("cw:pitch", pv); lp.p = pv; }
   if (Math.abs(rv - lp.r) >= 0.1) { e.setProperty("cw:roll", rv); lp.r = rv; }
 }
-function spawn() {
+function trackLoaded() { try { for (let s = 0; s < L; s += 12) { const q = pt(s); if (!dim().getBlock({ x: Math.floor(q[0]), y: Math.floor(q[1]), z: Math.floor(q[2]) })) return false; } return true; } catch (e) { return false; } }
+function spawn() {                                            // (all or nothing: a car that runs into an unloaded chunk would take the whole train away)
+  if (!trackLoaded()) { lastErr = "track not loaded"; return null; }
   const out = [];
   try { for (let k = 0; k < NCARS; k++) { const q = pose(-k * SPACING), e = dim().spawnEntity("cw:coaster_car", { x: q.x, y: q.y, z: q.z }); e.addTag("cw_coaster"); applyPose(e, q); out.push(e); } }
-  catch (e) { for (const c of out) { try { c.remove(); } catch (x) {} } return null; }
+  catch (e) { lastErr = "car " + out.length + ": " + e; for (const c of out) { try { c.remove(); } catch (x) {} } return null; }
   return out;
 }
 function despawn() { if (cars) for (const c of cars) { try { if (c.isValid) c.remove(); } catch (e) {} } cars = null; }
@@ -63,7 +65,7 @@ function tick() {
   const near = force || nearPlayer();
   if (!near) { if (cars && riders() === 0) despawn(); return; }
   const T = system.currentTick / 20, st = state(T);
-  if (!cars) { cars = spawn(); if (!cars) return; }
+  if (!cars) { if (system.currentTick < nextTry) return; cars = spawn(); if (!cars) { nextTry = system.currentTick + 20; return; } }
   try {
     for (let k = 0; k < NCARS; k++) {
       const e = cars[k]; if (!e || !e.isValid) { despawn(); return; }
@@ -132,6 +134,6 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
     if (cars) for (const c of cars) { const lp = lastProp.get(c); if (lp) { lp.p = 1e9; lp.r = 1e9; } }
     console.warn(TAG + " pitch sign " + pitchSign + ", roll sign " + rollSign);
   }
-  else { const T = system.currentTick / 20, st = state(T); console.warn(TAG + " " + (enabled ? "on" : "off") + " cars=" + (cars ? cars.length : 0) + " riders=" + riders() + " cycle " + CYCLE.toFixed(1) + "s ride " + RIDE.toFixed(1) + "s state s=" + st.s.toFixed(1) + " riding=" + st.riding + " track " + L.toFixed(0) + " blocks" + (cars && cars[0] && cars[0].isValid ? " signs " + pitchSign + "/" + rollSign + " car0 pitch=" + Number(cars[0].getProperty("cw:pitch")).toFixed(1) + " roll=" + Number(cars[0].getProperty("cw:roll")).toFixed(1) + " expected " + pose(st.s).pitch.toFixed(1) + "/" + pose(st.s).roll.toFixed(1) : "")); }
+  else { const T = system.currentTick / 20, st = state(T); console.warn(TAG + " " + (enabled ? "on" : "off") + " cars=" + (cars ? cars.length : 0) + " riders=" + riders() + (lastErr ? " last error: " + lastErr : "") + " cycle " + CYCLE.toFixed(1) + "s ride " + RIDE.toFixed(1) + "s state s=" + st.s.toFixed(1) + " riding=" + st.riding + " track " + L.toFixed(0) + " blocks" + (cars && cars[0] && cars[0].isValid ? " signs " + pitchSign + "/" + rollSign + " car0 pitch=" + Number(cars[0].getProperty("cw:pitch")).toFixed(1) + " roll=" + Number(cars[0].getProperty("cw:roll")).toFixed(1) + " expected " + pose(st.s).pitch.toFixed(1) + "/" + pose(st.s).roll.toFixed(1) : "")); }
 });
 console.warn(TAG + " ready: " + N + " samples, ride " + RIDE.toFixed(1) + " s, cycle " + CYCLE.toFixed(1) + " s");

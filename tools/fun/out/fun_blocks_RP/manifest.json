@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Fun Blocks (resources)",
+  "description": "Textures and models for Fun Blocks. Made locally.",
+  "uuid": "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f011",
+  "version": [
+   1,
+   0,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f012",
+   "version": [
+    1,
+    0,
+    0
+   ]
+  }
+ ]
+}

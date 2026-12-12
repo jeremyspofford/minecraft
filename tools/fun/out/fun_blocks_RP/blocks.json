@@ -1,0 +1,30 @@
+{
+ "format_version": "1.21.40",
+ "fun:toilet": {
+  "sound": "stone"
+ },
+ "fun:speaker": {
+  "sound": "wood"
+ },
+ "fun:command_block": {
+  "sound": "metal"
+ },
+ "fun:heart_link": {
+  "sound": "wood"
+ },
+ "fun:tnt_cannon": {
+  "sound": "metal"
+ },
+ "fun:arrow_launcher": {
+  "sound": "metal"
+ },
+ "fun:dragon_cannon": {
+  "sound": "metal"
+ },
+ "fun:snow_cannon": {
+  "sound": "metal"
+ },
+ "fun:wind_cannon": {
+  "sound": "metal"
+ }
+}
