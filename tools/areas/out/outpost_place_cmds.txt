@@ -1,0 +1,4 @@
+structure load cw:outp_0_0 770 60 452
+structure load cw:outp_0_1 770 63 512
+structure load cw:outp_1_0 830 64 452
+structure load cw:outp_1_1 830 64 512

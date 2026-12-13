@@ -1,0 +1,9 @@
+{
+ "resource_pack_name": "guide",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "guide_travel_guide": {
+   "textures": "textures/items/travel_guide"
+  }
+ }
+}

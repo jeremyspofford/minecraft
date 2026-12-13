@@ -1,0 +1,5 @@
+item.guide:travel_guide=Travel Guide
+item.guide:travel_guide.name=Travel Guide
+tile.guide:pad.name=Travel Gate
+tile.guide:desk.name=Travel Desk
+tile.guide:map.name=World Map

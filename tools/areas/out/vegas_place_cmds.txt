@@ -1,0 +1,8 @@
+structure load cw:vegas_0_0 874 59 466
+structure load cw:vegas_0_1 874 59 526
+structure load cw:vegas_0_2 874 56 586
+structure load cw:vegas_0_3 874 59 646
+structure load cw:vegas_1_0 934 55 466
+structure load cw:vegas_1_1 934 59 526
+structure load cw:vegas_1_2 934 60 586
+structure load cw:vegas_1_3 934 59 646

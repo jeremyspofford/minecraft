@@ -1,0 +1,15 @@
+wall length 219 height of the walk 92 117 wall height over ground max 17
+  gwall_0_0: y 72..120 palette 23 support fixes (0, 0)
+  gwall_0_1: y 84..126 palette 35 support fixes (0, 0)
+  gwall_0_2: y 87..142 palette 24 support fixes (0, 0)
+  gwall_1_1: y 67..74 palette 3 support fixes (0, 0)
+  gwall_1_2: y 44..142 palette 35 support fixes (0, 0)
+  gwall_1_3: y 68..129 palette 41 support fixes (0, 0)
+  gwall_2_1: y 66..74 palette 3 support fixes (0, 0)
+  gwall_2_2: y 57..126 palette 66 support fixes (0, 1)
+  gwall_2_3: y 64..107 palette 15 support fixes (0, 0)
+  gwall_3_2: y 61..93 palette 11 support fixes (0, 0)
+  gwall_3_3: y 59..87 palette 11 support fixes (0, 0)
+  gwall_4_2: y 64..87 palette 11 support fixes (0, 0)
+  gwall_4_3: y 64..86 palette 11 support fixes (0, 0)
+walk: cells 6774 | goals 11 | NOT reached: {}

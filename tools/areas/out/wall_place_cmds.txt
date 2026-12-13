@@ -1,0 +1,13 @@
+structure load cw:gwall_0_0 -515 72 -466
+structure load cw:gwall_0_1 -515 84 -406
+structure load cw:gwall_0_2 -515 87 -346
+structure load cw:gwall_1_1 -455 67 -406
+structure load cw:gwall_1_2 -455 44 -346
+structure load cw:gwall_1_3 -455 68 -286
+structure load cw:gwall_2_1 -395 66 -406
+structure load cw:gwall_2_2 -395 57 -346
+structure load cw:gwall_2_3 -395 64 -286
+structure load cw:gwall_3_2 -335 61 -346
+structure load cw:gwall_3_3 -335 59 -286
+structure load cw:gwall_4_2 -275 64 -346
+structure load cw:gwall_4_3 -275 64 -286

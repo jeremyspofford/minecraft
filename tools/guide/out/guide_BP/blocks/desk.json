@@ -1,0 +1,35 @@
+{
+ "format_version": "1.26.0",
+ "minecraft:block": {
+  "description": {
+   "identifier": "guide:desk",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.5
+   },
+   "minecraft:destructible_by_explosion": false,
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "guide_desk_side",
+     "render_method": "opaque",
+     "face_dimming": false,
+     "ambient_occlusion": false
+    },
+    "up": {
+     "texture": "guide_desk_top",
+     "render_method": "opaque",
+     "face_dimming": false,
+     "ambient_occlusion": false
+    }
+   },
+   "minecraft:light_emission": 6,
+   "guide:desk": {}
+  },
+  "permutations": []
+ }
+}

@@ -1,0 +1,4 @@
+# Per-area packs and previews are rebuilt by build_all.sh; only the joined pack areas_BP is kept.
+out/*_BP/
+!out/areas_BP/
+out/pv_*/

@@ -1,0 +1,5 @@
+  outp_0_0: y 60..91 palette 44 support fixes (0, 0)
+  outp_0_1: y 63..95 palette 48 support fixes (0, 0)
+  outp_1_0: y 64..91 palette 25 support fixes (0, 0)
+  outp_1_1: y 64..93 palette 26 support fixes (0, 0)
+walk: cells 6368 | goals 12 | NOT reached: {}

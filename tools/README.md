@@ -126,3 +126,13 @@ Lessons: lava next to oak fences burns them (fire destroys the fence even in a s
 - `deck_chair_pack.py`: model and entity of the ship's deck chair (`cw:deck_chair`, moved by `ship.js`).
 - Facts: player `teleport` with `keepVelocity: true` silently does nothing; simulated players do not load chunks; `dragon_fireball` and the other fireballs cannot be spawned by scripts; `redstone_consumer` needs block format 1.26.0; with `tick-distance=4` cars asked for at 110 blocks never spawn.
 - Frostfire's own blast protection covers its island: do not test explosions near (-170, 300).
+
+
+### Travel Guide, Grand Hub and new areas (2026-12-12)
+- `guide/places.py`: the list of destinations. Add a place, then run `areas/build_all.sh`, install the packs, place the hub again and run `scriptevent guide:check` (every arrival must be `ok`).
+- `guide/guide_build.py` + `guide.js` (item, menus, gates, map), `guide/hub_build.py` (hall), `guide/world_map.py` (map picture; `overlay` puts new builds on it without a new survey), `guide/lab.sh` and `guide/lab_test.sh` (lab with the live pack list).
+- `guide.js` console jobs: `scriptevent guide:check [id]`, `guide:signs`, `guide:go <id> <player>`, `guide:menu <player> <home|category|id>`, `guide:status`.
+- `areas/kit.py` (blended ground, half-step paths, curved roofs, walk check), `areas/ground.py` (natural ground from a step-1 survey), `areas/{wall,dungeon,outpost,vegas,neoncity}_build.py`, `areas/build_all.sh` (everything, joined into `areas/out/areas_BP`). Each generator prints its own walk check; `preview` draws pictures.
+- `neon/neon_build.py`, `neon/designs.py` (adverts, signs, news texts; `screen()` puts one up), `neon/neon.js` (lucky machines, lifts, fountain show).
+- Facts: a block state has at most 16 values; a ticking area added under a name that was just removed is lost without an error, so use a new name each time; `Block.isSolid` is not in the stable API; flipbook textures work on custom blocks.
+- `names/names_build.py` + `names/names.js` -> `names/out/names_BP` (installed in AtlantisMetro): `scriptevent names:check` counts placeholder blocks left by Java block names in older pieces, `names:fix` replaces them (only where the placeholder is still there). 2026-12-12: 10,506 replaced, 0 left. `mcstruct.py` now corrects these names for every generator (`JAVA_NAMES`); `structure load` gives NO error for an unknown name, so check new names with `testforblock 0 100 0 <name>` in the console.

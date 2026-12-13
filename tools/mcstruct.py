@@ -18,6 +18,10 @@ def p_str(v): return _s(v.encode())
 def p_list(t, items): return bytes([t]) + struct.pack("<i", len(items)) + b"".join(items)
 def p_comp(entries): return b"".join(entries) + b"\x00"
 
+# Java names that do not exist in Bedrock.  `structure load` accepts them WITHOUT an error and leaves "unknown" placeholder blocks in the world, so they are corrected here for every generator.
+JAVA_NAMES = {"cobblestone_stairs": "stone_stairs", "bricks": "brick_block", "dirt_path": "grass_path", "terracotta": "hardened_clay", "dead_bush": "deadbush", "jack_o_lantern": "lit_pumpkin",
+              "cobweb": "web", "oak_fence_gate": "fence_gate"}
+
 def parse_block(text):
     """'quartz_stairs ["a"=3,"b"=false,"c"="x"]'  ->  ('minecraft:quartz_stairs', {a:3,b:False,c:'x'})"""
     text = text.strip()
@@ -46,6 +50,7 @@ class Struct:
     def _id(self, block):
         if block == "void": return -1                   # -1 = 'no block here': existing blocks are left untouched on load
         name, states = parse_block(block) if isinstance(block, str) else block
+        if name[10:] in JAVA_NAMES: name = "minecraft:" + JAVA_NAMES[name[10:]]
         key = (name, tuple(sorted(states.items())))
         if key not in self.pidx:
             self.pidx[key] = len(self.palette); self.palette.append((name, states))

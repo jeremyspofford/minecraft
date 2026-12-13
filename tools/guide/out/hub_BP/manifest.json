@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Grand Hub pieces",
+  "description": "Structure pieces of the Grand Hub. Made locally.",
+  "uuid": "6b21d0a4-93f7-4e58-8c0d-2f7a1be45c01",
+  "version": [
+   1,
+   1,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   21,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "6b21d0a4-93f7-4e58-8c0d-2f7a1be45c02",
+   "version": [
+    1,
+    1,
+    0
+   ]
+  }
+ ]
+}

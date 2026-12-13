@@ -1,0 +1,2 @@
+structure load cw:hub_0_0 -24 63 7
+structure load cw:hub_0_1 -24 63 67

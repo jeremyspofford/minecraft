@@ -249,7 +249,7 @@ for i in range(10):                                               # stair down f
 F(11, 1, -8, 11, 1, 1, "dark_oak_fence")
 F(11, -9, -9, 13, -6, -8, "air"); F(12, -10, -9, 13, -10, -8, "cobbled_deepslate"); F(11, -9, -8, 11, -7, -8, "air"); F(14, -10, -10, 14, -5, -7, "deepslate_bricks")
 for u in (-10, -5, 0):                                            # cells along the south side
-    F(u - 2, -9, -1, u + 2, -6, -1, "iron_bars"); F(u + 3 if u < 0 else u + 3, -9, -1, u + 3, -5, 3, "deepslate_bricks"); F(u - 2, -9, 3, u, -9, 3, "hay_block"); P(u, -9, -1, "air"); P(u, -8, -1, "air"); P(u + 1, -9, 2, "cobweb"); P(u, -5, 1, LANTH)
+    F(u - 2, -9, -1, u + 2, -6, -1, "iron_bars"); F(u + 3 if u < 0 else u + 3, -9, -1, u + 3, -5, 3, "deepslate_bricks"); F(u - 2, -9, 3, u, -9, 3, "hay_block"); P(u, -9, -1, "air"); P(u, -8, -1, "air"); P(u + 1, -9, 2, "web"); P(u, -5, 1, LANTH)
 F(-12, -5, -1, 3, -5, -1, "deepslate_bricks")
 for u in (-9, 0, 8): P(u, -5, -5, LANTH)
 P(-12, -9, -8, "cauldron"); F(-12, -9, -5, -12, -8, -4, "barrel"); P(6, -9, 2, "chest [\"minecraft:cardinal_direction\"=\"north\"]"); P(8, -9, 2, "skeleton_skull")
@@ -301,7 +301,7 @@ for u in (-17, -15, -10): F(u, 1, 17, u, 1, 16, "red_wool"); P(u, 1, 17, "white_
 F(9, 1, 16, 12, 1, 16, "spruce_planks"); F(14, 1, 17, 17, 2, 17, "barrel"); P(16, 1, 14, "spruce_fence"); P(16, 2, 14, "brown_carpet")
 # stable (north-west) and smithy (north-east), chapel garden, well, training ground
 for u1, u2 in ((-25, -19), (19, 25)): pass
-F(-19, 1, 21, -6, 1, 27, "air"); F(-18, 1, 22, -7, 1, 27, "oak_fence"); F(-17, 1, 23, -8, 1, 26, "air"); F(-13, 1, 22, -12, 1, 22, 'oak_fence_gate ["minecraft:cardinal_direction"="south","open_bit"=true,"in_wall_bit"=false]'); F(-17, 1, 26, -15, 2, 26, "hay_block"); P(-9, 1, 26, "cauldron")
+F(-19, 1, 21, -6, 1, 27, "air"); F(-18, 1, 22, -7, 1, 27, "oak_fence"); F(-17, 1, 23, -8, 1, 26, "air"); F(-13, 1, 22, -12, 1, 22, 'fence_gate ["minecraft:cardinal_direction"="south","open_bit"=true,"in_wall_bit"=false]'); F(-17, 1, 26, -15, 2, 26, "hay_block"); P(-9, 1, 26, "cauldron")
 for u in (-18, -13, -7): F(u, 1, 27, u, 4, 27, "dark_oak_log"); F(u, 2, 24, u, 4, 24, "dark_oak_fence"); P(u, 1, 24, "dark_oak_fence")
 F(-19, 5, 23, -6, 5, 28, slab("dark_oak")); P(-13, 1, 24, "air"); F(-13, 2, 24, -13, 4, 24, "air")
 for u in (9, 13, 17): F(u, 1, 26, u, 3, 26, "dark_oak_fence"); P(u, 2, 25, "target"); P(u, 1, 25, "hay_block"); P(u, 3, 25, "carved_pumpkin")

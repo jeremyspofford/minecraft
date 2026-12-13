@@ -1,0 +1,7 @@
+  ncity_0_0: y 64..151 palette 370 support fixes (0, 0)
+  ncity_0_1: y 60..133 palette 317 support fixes (0, 0)
+  ncity_1_0: y 60..139 palette 310 support fixes (0, 0)
+  ncity_1_1: y 54..165 palette 292 support fixes (0, 0)
+walk: cells 9947 | goals 19 | NOT reached: {}
+lift ground stops reached True [] | blocked stops []
+bridge from the lift True 626

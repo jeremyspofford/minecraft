@@ -1,0 +1,4322 @@
+{
+ "format_version": "1.26.0",
+ "minecraft:block": {
+  "description": {
+   "identifier": "guide:map",
+   "menu_category": {
+    "category": "none"
+   },
+   "states": {
+    "guide:tx": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15
+    ],
+    "guide:ty": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13
+    ]
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.5
+   },
+   "minecraft:destructible_by_explosion": false,
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "guide_desk_side",
+     "render_method": "opaque",
+     "face_dimming": false,
+     "ambient_occlusion": false
+    }
+   },
+   "minecraft:light_emission": 13,
+   "guide:map": {}
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 0 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_0_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 1 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_1_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 2 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_2_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 3 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_3_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 4 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_4_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 5 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_5_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 6 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_6_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 7 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_7_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 8 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_8_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 9 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_9_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 10 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_10_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 11 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_11_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 12 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_12_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 13 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_13_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 14 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_14_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 0",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_0",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 9",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_9",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 10",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_10",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 11",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_11",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 12",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_12",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:tx') == 15 && q.block_state('guide:ty') == 13",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_desk_side",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      },
+      "north": {
+       "texture": "guide_map_15_13",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   }
+  ]
+ }
+}

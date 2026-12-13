@@ -1,0 +1,146 @@
+{
+ "format_version": "1.26.0",
+ "minecraft:block": {
+  "description": {
+   "identifier": "guide:pad",
+   "menu_category": {
+    "category": "items"
+   },
+   "states": {
+    "guide:cat": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8
+    ]
+   }
+  },
+  "components": {
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.5
+   },
+   "minecraft:destructible_by_explosion": false,
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "guide_pad_0",
+     "render_method": "opaque",
+     "face_dimming": false,
+     "ambient_occlusion": false
+    }
+   },
+   "minecraft:light_emission": 11
+  },
+  "permutations": [
+   {
+    "condition": "q.block_state('guide:cat') == 1",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_1",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:cat') == 2",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_2",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:cat') == 3",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_3",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:cat') == 4",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_4",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:cat') == 5",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_5",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:cat') == 6",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_6",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:cat') == 7",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_7",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   },
+   {
+    "condition": "q.block_state('guide:cat') == 8",
+    "components": {
+     "minecraft:material_instances": {
+      "*": {
+       "texture": "guide_pad_8",
+       "render_method": "opaque",
+       "face_dimming": false,
+       "ambient_occlusion": false
+      }
+     }
+    }
+   }
+  ]
+ }
+}

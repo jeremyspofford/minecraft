@@ -1,0 +1,17 @@
+tile.neon:tv.name=News TV (wall tile)
+tile.neon:tv_small.name=News TV
+tile.neon:ad.name=Billboard (wall tile)
+tile.neon:sign.name=Neon Sign (wall tile)
+tile.neon:sign_b.name=Neon Sign (wall tile)
+tile.neon:slot.name=Lucky Machine (free)
+tile.neon:lift.name=Lift Button
+tile.neon:pink.name=Pink Neon
+tile.neon:cyan.name=Cyan Neon
+tile.neon:purple.name=Purple Neon
+tile.neon:lime.name=Lime Neon
+tile.neon:yellow.name=Yellow Neon
+tile.neon:orange.name=Orange Neon
+tile.neon:red.name=Red Neon
+tile.neon:blue.name=Blue Neon
+tile.neon:white.name=White Neon
+neon:blocks=Neon and Screens

@@ -1,0 +1,58 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Travel Guide",
+  "description": "One menu, 26 gates and a wall map to reach every place.",
+  "uuid": "2c94f1b8-7e05-4ad3-b6c1-58d0e3a7f201",
+  "version": [
+   1,
+   1,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "2c94f1b8-7e05-4ad3-b6c1-58d0e3a7f202",
+   "version": [
+    1,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "2c94f1b8-7e05-4ad3-b6c1-58d0e3a7f203",
+   "version": [
+    1,
+    1,
+    0
+   ],
+   "entry": "scripts/guide.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.10.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.2.0"
+  },
+  {
+   "uuid": "2c94f1b8-7e05-4ad3-b6c1-58d0e3a7f211",
+   "version": [
+    1,
+    1,
+    0
+   ]
+  }
+ ]
+}

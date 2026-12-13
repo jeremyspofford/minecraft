@@ -1,0 +1,412 @@
+{
+"gates": [
+{
+"id": "harbor",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 20,
+"z2": 23
+},
+{
+"id": "pier",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 24,
+"z2": 27
+},
+{
+"id": "leviathan",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 28,
+"z2": 31
+},
+{
+"id": "cruise",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 32,
+"z2": 35
+},
+{
+"id": "frostfire",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 36,
+"z2": 39
+},
+{
+"id": "santa",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 40,
+"z2": 43
+},
+{
+"id": "castle",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 44,
+"z2": 47
+},
+{
+"id": "tour",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 48,
+"z2": 51
+},
+{
+"id": "northgate",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 52,
+"z2": 55
+},
+{
+"id": "atlantis",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 56,
+"z2": 59
+},
+{
+"id": "underworld",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 60,
+"z2": 63
+},
+{
+"id": "greatwall",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 64,
+"z2": 67
+},
+{
+"id": "outpost",
+"x1": -19.1,
+"x2": -17.9,
+"z1": 68,
+"z2": 71
+},
+{
+"id": "skycity",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 20,
+"z2": 23
+},
+{
+"id": "pandora",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 24,
+"z2": 27
+},
+{
+"id": "skyport",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 28,
+"z2": 31
+},
+{
+"id": "deepholm",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 32,
+"z2": 35
+},
+{
+"id": "maze",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 36,
+"z2": 39
+},
+{
+"id": "fairground",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 40,
+"z2": 43
+},
+{
+"id": "liana",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 44,
+"z2": 47
+},
+{
+"id": "temple",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 48,
+"z2": 51
+},
+{
+"id": "pyramid",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 52,
+"z2": 55
+},
+{
+"id": "sunpyramid",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 56,
+"z2": 59
+},
+{
+"id": "sphinx",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 60,
+"z2": 63
+},
+{
+"id": "vegas",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 64,
+"z2": 67
+},
+{
+"id": "neoncity",
+"x1": 2.9,
+"x2": 4.1,
+"z1": 68,
+"z2": 71
+}
+],
+"signs": [
+{
+"x": -18,
+"y": 75,
+"z": 21,
+"text": "Gate 1\nHARBOR CITY",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 25,
+"text": "Gate 2\nPIER 63",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 29,
+"text": "Gate 3\nLeviathan\nRoller Coaster",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 33,
+"text": "Gate 4\nCruise Ship MS\nAtlantis Star",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 37,
+"text": "Gate 5\nFROSTFIRE\nISLAND",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 41,
+"text": "Gate 6\nSANTA'S VILLAGE",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 45,
+"text": "Gate 7\nCASTLE\nSTORMHOLD",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 49,
+"text": "Gate 8\nGRAND TOUR\nTRAIN",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 53,
+"text": "Gate 9\nNORTHGATE",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 57,
+"text": "Gate 10\nATLANTIS",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 61,
+"text": "Gate 11\nUNDERWORLD LINE",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 65,
+"text": "Gate 12\nTHE GREAT WALL",
+"color": "Yellow"
+},
+{
+"x": -18,
+"y": 75,
+"z": 69,
+"text": "Gate 13\nGALAXY OUTPOST",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 21,
+"text": "Gate 14\nSKY CITY",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 25,
+"text": "Gate 15\nPANDORA PEAKS",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 29,
+"text": "Gate 16\nSKYPORT",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 33,
+"text": "Gate 17\nDEEPHOLM",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 37,
+"text": "Gate 18\nTHE LABYRINTH",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 41,
+"text": "Gate 19\nFAIRGROUND",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 45,
+"text": "Gate 20\nVERDANT ISLE\n(JUNGLE)",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 49,
+"text": "Gate 21\nTEMPLE OF THE\nJAGUAR",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 53,
+"text": "Gate 22\nGREAT PYRAMID",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 57,
+"text": "Gate 23\nPYRAMID OF THE\nSUN",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 61,
+"text": "Gate 24\nTHE SPHINX",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 65,
+"text": "Gate 25\nLAS VEGAS STRIP",
+"color": "Yellow"
+},
+{
+"x": 2,
+"y": 75,
+"z": 69,
+"text": "Gate 26\nNEON CITY",
+"color": "Yellow"
+},
+{
+"x": -12,
+"y": 74,
+"z": 19,
+"text": "GRAND HUB\nStand on a gate\nto travel\nthere",
+"color": "Yellow"
+},
+{
+"x": -4,
+"y": 74,
+"z": 19,
+"text": "TRAINS\nback over the\nbridge, then\nstairs down",
+"color": "LightBlue"
+},
+{
+"x": -13,
+"y": 74,
+"z": 19,
+"text": "TRAVEL GUIDE\nTap the desk:\nfree guide book\nfor everyone",
+"color": "White"
+},
+{
+"x": -3,
+"y": 74,
+"z": 19,
+"text": "BIG MAP\nat the far end\nTap a place on\nit to go there",
+"color": "White"
+},
+{
+"x": -11,
+"y": 74,
+"z": 9,
+"text": "GRAND HUB\nFast travel\nto everywhere\n>>>",
+"color": "Yellow"
+},
+{
+"x": -5,
+"y": 74,
+"z": 9,
+"text": "GRAND HUB\nBig map\nGates 1 - 26\n<<<",
+"color": "Yellow"
+}
+]
+}

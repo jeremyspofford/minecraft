@@ -1,0 +1,4 @@
+structure load cw:ncity_0_0 756 64 560
+structure load cw:ncity_0_1 756 60 620
+structure load cw:ncity_1_0 816 60 560
+structure load cw:ncity_1_1 816 54 620

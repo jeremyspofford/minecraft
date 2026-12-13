@@ -53,6 +53,12 @@ Sources: `tools/world_plan.py` (settlement centres), the sign lists in `tools/*s
 | Sunscar Oasis | Sunscar | `/tp @s 394 64 512` |
 
 | Castle Stormhold (moat, wall weapons, keep, dungeon, secret tunnel) | meadow north of Highmoor, x -300..-181 z -408..-289; road south to Highmoor | bridge `/tp @s -240 69 -298` |
+| Grand Hub (26 fast-travel gates, tappable world map, travel desk) | over the South line beside Central Station, x -20..4 z 11..73, floor y 71 | `/tp @s -8 72 21` |
+| Castle deep dungeon (cells, lava bridge, dragon, vault) | under the castle courtyard, behind the old dungeon room, y 47..64 | `/tp @s -234 59 -334` |
+| The Great Wall (5 towers, 219 blocks of wall walk) and the Jade Garden (pagoda, dragon, tea house, koi pond) | ridge and valley west of the castle, x -512..-352 z -462..-280; lane to the castle road | wall `/tp @s -441 108 -284`, garden `/tp @s -378 72 -284` |
+| Galaxy Outpost (freighter, walker, cantina, crashed cruiser) | south-east desert, centre (820, 510) | `/tp @s 820 69 549` |
+| Las Vegas Strip (13 casinos, Sphere, Eiffel Tower, wheel, The Strat) | south-east desert, x 882..978 z 478..646 | `/tp @s 930 67 646`, sky deck `/tp @s 959 145 486` |
+| Neon City (16 towers, news tower, sky bridges) | south-east desert, centre (813, 618) | `/tp @s 813 70 662` |
 | Santa's Village | Snowy island off the southwest shore, with the giant elf, workshops, Claus House and Reindeer Meadow | Village `/tp @s -336 64 305`, Claus House porch `/tp @s -387 70 293` |
 | Northern Lights Bridge | Walk from the Fernhollow side of the mainland to Santa's Village | Mainland approach `/tp @s -283 64 217` |
 | Frostfire Island | Obstacle course on a half-glacier, half-volcano island in the sea between Santa's Village and the cruise wharf (x -250..-166, z 262..436); two racing lanes, three difficulties, nine rooms (ice row north to south, boat track on the south plateau, lava row back north, geyser canyon and a trail round the cone to the terrace); see FROSTFIRE_PLAN.md | Lobby `/tp @s -221 64 290`, bridge from the mainland at -212 64 262 |

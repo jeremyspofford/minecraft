@@ -1,0 +1,11 @@
+  vegas_0_0: y 59..108 palette 112 support fixes (0, 0)
+  vegas_0_1: y 59..121 palette 100 support fixes (0, 0)
+  vegas_0_2: y 56..106 palette 102 support fixes (0, 0)
+  vegas_0_3: y 59..90 palette 7 support fixes (0, 0)
+  vegas_1_0: y 55..165 palette 88 support fixes (0, 0)
+  vegas_1_1: y 59..100 palette 94 support fixes (0, 0)
+  vegas_1_2: y 60..129 palette 102 support fixes (0, 0)
+  vegas_1_3: y 59..92 palette 7 support fixes (0, 0)
+walk: cells 16990 | goals 15 | NOT reached: {}
+lift stops {'mgm roof': [True, True], 'eiffel': [True, True, True], 'strat': [True, True]}
+water next to air: 0 []

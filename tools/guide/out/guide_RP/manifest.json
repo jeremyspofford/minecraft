@@ -1,0 +1,29 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Travel Guide (resources)",
+  "description": "Pictures for the Travel Guide. Made locally.",
+  "uuid": "2c94f1b8-7e05-4ad3-b6c1-58d0e3a7f211",
+  "version": [
+   1,
+   1,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   0
+  ]
+ },
+ "modules": [
+  {
+   "type": "resources",
+   "uuid": "2c94f1b8-7e05-4ad3-b6c1-58d0e3a7f212",
+   "version": [
+    1,
+    1,
+    0
+   ]
+  }
+ ]
+}
