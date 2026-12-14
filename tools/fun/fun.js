@@ -140,12 +140,20 @@ system.runInterval(() => {                                     // shared bar: ad
     for (const p of all) { if (Math.abs(hp(p).currentValue - pool) > 0.01) setHp(p, pool); seenHp.set(p.id, Math.min(hp(p).effectiveMax, pool)); if (hurt.size && !hurt.has(p.id)) ouch(p); }
   });
 }, 2);
+// While hearts are linked, Creative players play in Survival (creative players cannot be hurt; AtlantisMetro puts everybody in Creative at every join).
+// They get the tag below and go back to Creative when it is turned off.  Adventure players (Frostfire runs) are left alone.
+const WAS_CREATIVE = "fun_hl_creative";
+function toSurvival(p) { guard("to survival", () => { if (hearts === "off" || p.getGameMode() !== GameMode.Creative) return; p.addTag(WAS_CREATIVE); p.setGameMode(GameMode.Survival); p.sendMessage("§c[Hearts]§r Heart Link is on, so you play in §eSurvival§r now. You go back to Creative when it is turned off."); }); }
+function backToCreative(p) { guard("to creative", () => { if (!p.hasTag(WAS_CREATIVE) || p.getGameMode() !== GameMode.Survival) return; p.removeTag(WAS_CREATIVE); p.setGameMode(GameMode.Creative); p.sendMessage("§c[Hearts]§r Heart Link is off: back to §eCreative§r."); }); }
+system.runInterval(() => { if (hearts === "off") for (const p of world.getAllPlayers()) if (p.hasTag(WAS_CREATIVE)) backToCreative(p); }, 40);   // (also catches players back from a Frostfire run)
+world.afterEvents.playerSpawn.subscribe((ev) => system.runTimeout(() => { if (ev.player.isValid) toSurvival(ev.player); }, 40));
 function setHearts(m, who) {
   if (!MODES.includes(m)) return; hearts = m; pool = null; seenHp.clear(); world.setDynamicProperty("fun_hearts", m); world.sendMessage(`§c[Hearts]§r ${who ? who + " set it to " : ""}§e${MODE_NAME[m]}`); console.warn(`${TAG} hearts ${m}`);
+  for (const p of world.getAllPlayers()) m === "off" ? backToCreative(p) : toSurvival(p);
 }
 function heartLook(b) { const on = hearts !== "off"; if (b.permutation.getState("fun:on") !== on) setState(b, "fun:heart_link", "fun:on", on); }
 async function heartForm(p, b) {
-  const f = new ActionFormData().title("Heart Link").body("Now: " + MODE_NAME[hearts] + "\n\nOnly counts for players in Survival or Adventure mode."); for (const m of MODES) f.button((m === hearts ? "§2> " : "") + MODE_NAME[m]);
+  const f = new ActionFormData().title("Heart Link").body("Now: " + MODE_NAME[hearts] + "\n\nWhile it is on, Creative players play in Survival (back to Creative when it is off). Adventure players are linked too."); for (const m of MODES) f.button((m === hearts ? "§2> " : "") + MODE_NAME[m]);
   const r = await f.show(p); if (r.canceled) return; setHearts(MODES[r.selection], p.name); guard("heart block", () => heartLook(b));
 }
 
@@ -198,6 +206,6 @@ system.afterEvents.scriptEventReceive.subscribe((ev) => {
     else if (c === "flush") console.warn(`${TAG} flush ${flush(at())}`);
     else if (c === "set") { setCfg(at(), JSON.parse(a.slice(3).join(" "))); console.warn(`${TAG} set`); }
     else if (c === "run") { const b = at(); if (b.typeId === "fun:speaker") speakerPlay(b, getCfg(b)); else runBlock(b); console.warn(`${TAG} run ${b.typeId}`); }
-    else if (c === "status") console.warn(`${TAG} hearts ${hearts} pool ${pool} playing ${playing.size} errors ${errs} players ${world.getAllPlayers().map((p) => p.name + "=" + hp(p)?.currentValue + "/" + p.getGameMode()).join(" ")}`);
+    else if (c === "status") console.warn(`${TAG} hearts ${hearts} pool ${pool} playing ${playing.size} errors ${errs} players ${world.getAllPlayers().map((p) => p.name + "=" + hp(p)?.currentValue + "/" + p.getGameMode() + (p.hasTag(WAS_CREATIVE) ? "*" : "")).join(" ")}`);
   });
 });

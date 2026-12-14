@@ -4,7 +4,7 @@ usage: PYTHONPATH=tools/pylibs python3 tools/fun/fun_build.py      (bump VERSION
 import json, os, shutil, random
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + "/out"; BP = OUT + "/fun_blocks_BP"; RP = OUT + "/fun_blocks_RP"
-VERSION = [1, 0, 0]; U = "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f0"
+VERSION = [1, 0, 1]; U = "9d41c7e2-5b6a-4c38-a1f4-70e2b9d5f0"
 BLOCKS = {
     "toilet": ("Toilet", [["minecraft:quartz", "minecraft:quartz", "minecraft:quartz", "minecraft:water_bucket"]], "#f4f4f6"),
     "speaker": ("Speaker", [["minecraft:noteblock", "minecraft:redstone", "minecraft:iron_ingot"]], "#2b2b30"),
